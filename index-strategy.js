@@ -2,6 +2,7 @@
 (() => {
   const el = id => document.getElementById(id);
   const pane = el('indexStrategy');
+  const isVisible = () => !pane.hidden && !el('iexLegacy').hidden;
   const dateInput = el('ixDate');
   const number = (value, digits = 0) => Number.isFinite(value)
     ? value.toLocaleString('zh-CN', {minimumFractionDigits: digits, maximumFractionDigits: digits}) : '—';
@@ -58,7 +59,7 @@
       '<details class="ix-tier"><summary><span><b class="ix-rung">' + safe(tierName(item.level)) +
       '</b><span class="ix-bar" aria-hidden="true"><i style="width:' + (100 * item.count / maximum) +
       '%"></i></span><small>' + number(item.count) + ' 只</small></span></summary><ul>' +
-      item.stocks.map(stock => '<li>' + safe(stock.name) + '<span>' + safe(stock.code) + '</span></li>').join('') + '</ul></details>').join('');
+      item.stocks.map(stock => '<li data-ix-stock-code="'+safe(stock.code)+'">' + safe(day.themes?.byCode?.[stock.code]?.name || stock.name) + '<span>' + safe(stock.code) + '</span></li>').join('') + '</ul></details>').join('');
     el('ixLadder').innerHTML = note + (html ? '<div class="ix-ladder">' + html + '</div>' : '<p>当日可核对的主板样本没有收盘涨停记录。</p>');
     const observed = new Set([...day.candidates.map(c => c.streak), ...ladder.map(r => r.level)].filter(Number.isFinite));
     const currentTier = el('ixTier').value;
@@ -213,7 +214,7 @@
     el('ixLatest').disabled = !report || selected === report.asOf;
   }
   async function choose(value, changeAddress) {
-    if (!report || pane.hidden) return;
+    if (!report || !isVisible()) return;
     const token = ++generation;
     const cached = day?.date === value ? day : null;
     selected = value;
@@ -236,7 +237,7 @@
     message('正在读取 ' + value + ' 的主板盘面…');
     try {
       const snapshot = cached || await read('/api/index-strategy/days/' + value + '.json');
-      if (generation !== token || pane.hidden) return;
+      if (generation !== token || !isVisible()) return;
       if (snapshot.date !== value) throw Error('交易日期与档案不一致');
       day = snapshot;
       page = 0;
@@ -244,12 +245,13 @@
       el('ixLedgerLink').hidden = value !== report.asOf;
       el('ixContent').hidden = false;
       message('');
+      dispatchEvent(new CustomEvent('ix-day-ready', {detail: {date: value, themes: snapshot.themes ?? null}}));
     } catch (error) {
-      if (generation === token && !pane.hidden) message('当日档案读取失败，' + error.message + '。', true);
+      if (generation === token && isVisible()) message('当日档案读取失败，' + error.message + '。', true);
     }
   }
   async function enter() {
-    if (pane.hidden) { generation++; return; }
+    if (!isVisible()) { generation++; return; }
     try {
       if (!report) {
         if (!loadingReport) loadingReport = read('/api/index-strategy/report.json').finally(() => { loadingReport = null; });
@@ -258,14 +260,14 @@
         options(el('ixStrategy'), [['', '全部策略'], ...strategyNames], '');
         showMethod();
       }
-      if (pane.hidden) return;
+      if (!isVisible()) return;
       dateInput.disabled = false;
       dateInput.min = report.dates[0] || '';
       dateInput.max = report.asOf;
       const wanted = new URL(location.href).searchParams.get('date');
       await choose(wanted || report.asOf, false);
     } catch (error) {
-      if (!pane.hidden) message('策略档案读取失败，' + error.message + '。', true);
+      if (isVisible()) message('策略档案读取失败，' + error.message + '。', true);
     }
   }
   el('ixSeeStocks').onclick = () => el('ixScreen').scrollIntoView({block: 'start'});
@@ -280,5 +282,6 @@
   el('ixPrev').onclick = () => { page--;showCandidates(); };
   el('ixNext').onclick = () => { page++;showCandidates(); };
   addEventListener('research-view', enter);
+  addEventListener('ix-workspace-changed', enter);
   enter();
 })();

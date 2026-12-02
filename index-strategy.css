@@ -75,3 +75,39 @@
 }
 
 .ix-sample { margin: 0; padding: .7rem .9rem; border-left: 3px solid #8a78cf; border-radius: 0 5px 5px 0; background: #edebf7; color: #48405f; line-height: 1.55; font-size: .9rem; }
+
+.iex-switch { display:flex; align-items:stretch; gap:.2rem; padding:.22rem; width:fit-content; max-width:100%; margin-bottom:1rem; border:1px solid #dcd9e9; border-radius:.65rem; background:#eceaf5; }
+.iex-switch button { min-width:0; padding:.6rem .95rem; color:#55516c; border-radius:.45rem; font-size:.95rem; font-weight:560; }
+.iex-switch button[aria-pressed="true"] { background:#fff; color:#413388; box-shadow:0 1px 4px #21204820; }
+.iex-controls { margin:1rem 0 .5rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.iex-panel { margin-bottom:1rem; }
+.iex-verdict { font-size:clamp(1.05rem,2vw,1.35rem); font-weight:650; line-height:1.4; color:var(--ink); border-left:3px solid #7963ca; padding-left:.75rem; margin:1.1rem 0 .5rem; }
+.iex-panel th[scope=row] { text-align:left; font-size:.95rem; }
+.iex-panel th small { display:block; font-weight:450; color:var(--muted); margin-top:.2rem; }
+.iex-panel td { font-variant-numeric:tabular-nums; }
+.iex-panel .iex-result { color:#5a566c; font-size:.85rem; font-weight:600; }
+.iex-panel .iex-result.met { color:#116954; }
+.iex-downloads { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin-top:1rem; font-size:.88rem; }
+.iex-signal-date { margin:1rem 0 .25rem; }
+.iex-empty { padding:.85rem; border:1px dashed #d9d5e6; margin:.7rem 0; color:var(--muted); }
+.iex-mobile-results { display:none; }
+@media(max-width:750px) {
+  .iex-mobile-results { display:grid; gap:.75rem; }
+  .iex-desktop-results { display:none; }
+  .iex-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .iex-card { border:1px solid #dedbe8; border-radius:.6rem; padding:.9rem; }
+  .iex-card-head { display:flex; align-items:center; justify-content:space-between; gap:.7rem; }
+  .iex-card p,.iex-signal p,.iex-card small { margin:.4rem 0; color:var(--muted); font-size:.85rem; line-height:1.55; }
+  .iex-card dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem .45rem; margin:.75rem 0; }
+  .iex-card dt { color:var(--muted); font-size:.8rem; }
+  .iex-card dd { margin:.2rem 0 0; font-weight:640; font-size:1rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .iex-card dl small { font-size:.75rem; }
+  .iex-signal { border-top:1px solid #e0dceb; padding:.65rem 0 0; }
+}
+@media(max-width:480px) {
+  .iex-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+  .iex-switch button { padding:.6rem .15rem; font-size:.87rem; }
+  .iex-panel .iex-controls select { width:100%; min-width:0; }
+  .iex-card dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.ix-workspace .iex-forward { margin-top:1rem; }

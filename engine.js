@@ -1,10 +1,11 @@
 /* Event-based, cash-limited paper portfolio. Prices are never sent to a broker. */
 (function (root) {
   const freezeDate = '2026-09-08';
-  function isMainBoard({code, exchange}) {
+  function isMainBoard({code, exchange, market}) {
     if (typeof code !== 'string') return false;
-    return ((!exchange || exchange === 'SH') && /^(600|601|603|605)\d{3}$/.test(code)) ||
-      ((!exchange || exchange === 'SZ') && /^(000|001|002|003)\d{3}$/.test(code));
+    const venue=exchange || market;
+    return ((!venue || venue === 'SH') && /^(600|601|603|605)\d{3}$/.test(code)) ||
+      ((!venue || venue === 'SZ') && /^(000|001|002|003)\d{3}$/.test(code));
   }
   function matches(event, rule) {
     return rule === 'base' || (event.highDistance <= 1 && event.change <= 8);

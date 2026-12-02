@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -18,6 +18,51 @@
 <div class="heading"><div><div class="context"><span class="live-dot"></span>A 股研究工作台</div><h1 id="title">策略总览</h1><p id="subtitle">检验选股信号，追踪组合表现。</p></div><div class="snapshot"><span id="asofLabel">最近行情</span><strong id="asof">载入中</strong></div></div>
 <p id="notice" role="status" hidden></p>
 <section id="indexStrategy" class="ix-workspace" hidden aria-label="主板指数策略与超短情绪">
+  <div class="iex-switch" role="group" aria-label="指数研究视图">
+    <button type="button" data-ix-tab="results" aria-pressed="true">新策略分段回测</button>
+    <button type="button" data-ix-tab="signals" aria-pressed="false">新策略每日入选</button>
+    <button type="button" data-ix-tab="legacy" aria-pressed="false">盘面与题材</button>
+  </div>
+  <p id="iexLoading" class="ix-status" role="status">正在读取本轮策略报告…</p>
+  <button type="button" id="iexRetry" class="method-btn" hidden>重新读取报告</button>
+  <section id="iexResults" class="card iex-panel" hidden aria-labelledby="iexTitle">
+    <h2 id="iexTitle">主板超短策略 · 分段实测</h2>
+    <p id="iexVerdict" class="iex-verdict"></p>
+    <p class="ix-note" id="iexThreshold"></p>
+    <p class="ix-note" id="iexEvidence"></p>
+    <button type="button" id="iexSeeForward" class="method-btn">查看冻结后的逐日前向模拟</button>
+    <div class="ix-form iex-controls">
+      <label>检验区间<select id="iexPeriod"></select></label>
+      <label>对比策略<select id="iexStrategy"></select></label>
+      <label>达标情况<select id="iexPass"><option value="">显示全部</option><option value="period">本段达标</option><option value="every">每段都达标</option></select></label>
+    </div>
+    <p id="iexMatches" class="ix-note" role="status"></p>
+    <div id="iexComparison"></div>
+    <details class="ix-stages ix-method"><summary>冻结规则、行情与模拟成交口径</summary><div id="iexMethod"></div></details>
+    <div class="iex-downloads">
+      <a href="api/index-strategy/experiments-trades.csv" download="主板超短分段模拟交易.csv">下载模拟交易 CSV</a>
+      <a href="api/index-strategy/experiments-equity.csv" download="主板超短分段每日净值.csv">下载每日净值 CSV</a>
+    </div>
+  </section>
+  <section id="iexForward" class="card iex-panel iex-forward" hidden aria-labelledby="iexForwardTitle">
+    <h2 id="iexForwardTitle">冻结后逐日前向模拟</h2>
+    <p id="iexForwardScope" class="ix-note"></p><div id="iexForwardStats"></div>
+    <div id="iexForwardDownload" class="iex-downloads" hidden><a href="api/index-strategy/experiments-forward-trades.csv" download="主板超短前向模拟交易.csv">下载逐日前向模拟明细 CSV</a></div>
+  </section>
+  <section id="iexSignals" class="card iex-panel" hidden aria-labelledby="iexDailyTitle">
+    <h2 id="iexDailyTitle">新策略每日模拟入选</h2>
+    <div class="ix-toolbar iex-signal-date">
+      <label for="iexDate">信号日期</label><input type="date" id="iexDate">
+      <div class="ix-date-controls"><button type="button" id="iexPrev">上一可查日</button><button type="button" id="iexNext">下一可查日</button><button type="button" id="iexLatest">最新收盘</button></div>
+    </div>
+    <div class="ix-form iex-controls"><label>入选策略<select id="iexDailyStrategy"></select></label><label>股票名称或代码<input type="search" id="iexQuery" placeholder="名称或六位代码"></label></div>
+    <p id="iexDayContext" class="ix-note"></p>
+    <p id="iexThemeNote" class="ix-note"></p>
+    <button type="button" id="iexThemesLink" class="method-btn" hidden>查看当日盘面、连板题材与龙头</button>
+    <p id="iexSignalCount" class="ix-status" role="status"></p><button type="button" id="iexDayRetry" class="method-btn" hidden>重新读取该日</button>
+    <div id="iexDayRows"></div>
+  </section>
+  <div id="iexLegacy" hidden>
   <div class="ix-toolbar">
     <label for="ixDate">信号日期</label>
     <input id="ixDate" type="date" disabled>
@@ -31,7 +76,7 @@
       <article class="card ix-market"><h2>指数环境</h2><div id="ixMarket"></div></article>
       <article class="card"><h2>超短情绪</h2><div id="ixMood"></div></article>
     </div>
-    <div class="card"><h2>主板连板梯队</h2><div id="ixLadder"></div></div>
+    <div class="card"><h2>主板连板梯队</h2><div id="ixLadder"></div><section id="ixThemes" aria-label="连板题材与龙头"></section></div>
     <div class="card" id="ixScreen"><h2>主板股票筛选</h2>
       <div class="ix-form">
         <label>名单范围<select id="ixList"><option value="signals">策略入选</option><option value="ladder">连板观察</option></select></label>
@@ -52,6 +97,7 @@
     </div>
     <div class="card" id="ixPerformance"><h2>历史出手表现</h2><p id="ixStatScope" class="ix-note"></p><div id="ixStats"></div><p class="ix-note" id="ixStatMethod"></p></div>
     <details class="card ix-method"><summary>策略规则、交易假设与行情来源</summary><div id="ixMethod"></div><p id="ixLedgerLink" hidden><a href="api/index-strategy/trades.csv" download="沪深主板指数策略模拟出手记录.csv">下载全部归档模拟出手记录（CSV）</a></p></details>
+  </div>
   </div>
 </section>
 <section id="universeReport" class="all-stack" aria-label="全A独立回测">
@@ -179,5 +225,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script><script src="index-strategy.js"></script>
+<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script>
 </body></html>

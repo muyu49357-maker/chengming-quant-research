@@ -1,0 +1,7 @@
+﻿strategy,signalDate,code,status,entryDate,entryShares,entryGross,entryFee,exitSignalDate,exitDate,exitGross,exitFee,netPct,reason,quoteGaps
+pull,2026-12-02,603033,pending,,0,0.0,0.0,,,0.0,0.0,,,
+pull,2026-12-02,601777,pending,,0,0.0,0.0,,,0.0,0.0,,,
+pull,2026-12-02,600777,pending,,0,0.0,0.0,,,0.0,0.0,,,
+breakout,2026-12-02,002989,pending,,0,0.0,0.0,,,0.0,0.0,,,
+breakout,2026-12-02,000628,pending,,0,0.0,0.0,,,0.0,0.0,,,
+breakout,2026-12-02,603312,pending,,0,0.0,0.0,,,0.0,0.0,,,
