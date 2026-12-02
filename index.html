@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -19,10 +19,34 @@
 <p id="notice" role="status" hidden></p>
 <section id="indexStrategy" class="ix-workspace" hidden aria-label="主板指数策略与超短情绪">
   <div class="iex-switch" role="group" aria-label="指数研究视图">
-    <button type="button" data-ix-tab="results" aria-pressed="true">新策略分段回测</button>
-    <button type="button" data-ix-tab="signals" aria-pressed="false">新策略每日入选</button>
+    <button type="button" data-ix-tab="cycle" aria-pressed="true">情绪周期与补涨龙</button>
+    <button type="button" data-ix-tab="results" aria-pressed="false">指数策略回测</button>
+    <button type="button" data-ix-tab="signals" aria-pressed="false">指数策略每日入选</button>
     <button type="button" data-ix-tab="legacy" aria-pressed="false">盘面与题材</button>
   </div>
+  <section id="cycleView" hidden aria-label="情绪周期与补涨龙研究">
+    <p id="cycleLoading" class="ix-status" role="status">正在读取情绪周期研究…</p><button type="button" id="cycleRetry" class="method-btn" hidden>重新读取研究报告</button>
+    <div id="cycleContent" hidden>
+      <section class="card cycle-section" aria-labelledby="cycleHeadline">
+        <div class="cycle-heading"><div><h2 id="cycleHeadline">情绪周期与补涨龙</h2><p class="ix-note">跟踪昨日高标断板后，同题材低位股能否接力。</p></div><button id="cycleJump" class="method-btn" type="button">查看三段回测 ↓</button></div>
+        <div id="cycleFinding" class="cycle-finding"></div>
+        <div class="ix-toolbar cycle-date"><label for="cycleDate">收盘日期</label><input type="date" id="cycleDate"><div class="ix-date-controls"><button id="cyclePrev" type="button">上一交易日</button><button id="cycleNext" type="button">下一交易日</button><button id="cycleLatest" type="button">最新收盘</button></div></div>
+        <div id="cycleDayStatus" class="ix-status" role="status"></div><button id="cycleDayRetry" class="method-btn" type="button" hidden>重新读取该日</button>
+        <div id="cycleDay" hidden>
+          <div id="cycleMarket" class="cycle-market"></div>
+          <h3>昨日高标与释放题材</h3><div id="cycleBreaks"></div>
+          <div class="cycle-candidates-head"><h3>当日补涨候选</h3><label>入选策略<select id="cycleDailyStrategy"></select></label><button id="cycleLastSignal" type="button" class="method-btn" hidden>最近有候选日</button></div>
+          <p id="cycleCount" class="ix-note" role="status"></p><div id="cycleCandidates"></div>
+          <button type="button" id="cycleToLadder" class="method-btn">查看同日连板梯队与板高龙头 →</button>
+        </div>
+      </section>
+      <section id="cycleResults" class="card cycle-section" aria-labelledby="cycleResultsTitle"><div class="cycle-heading"><h2 id="cycleResultsTitle">补涨策略 · 分段实测</h2><button type="button" class="method-btn" id="cycleJumpDay">回到当日候选 ↑</button></div>
+        <p id="cycleValidation" class="ix-note"></p><div class="cycle-filters"><label>检验区间<select id="cyclePeriod"></select></label><label>对比策略<select id="cycleStrategy"></select></label></div>
+        <div id="cycleRows"></div><details class="ix-method ix-stages"><summary>策略规则、费用与行情来源</summary><div id="cycleMethod"></div></details>
+        <div class="iex-downloads"><a href="api/index-strategy/theme-cycle-trades.csv" download="情绪周期补涨模拟交易.csv">下载模拟交易 CSV</a><a href="api/index-strategy/theme-cycle-equity.csv" download="情绪周期补涨每日净值.csv">下载每日净值 CSV</a></div>
+      </section>
+    </div>
+  </section>
   <p id="iexLoading" class="ix-status" role="status">正在读取本轮策略报告…</p>
   <button type="button" id="iexRetry" class="method-btn" hidden>重新读取报告</button>
   <section id="iexResults" class="card iex-panel" hidden aria-labelledby="iexTitle">
@@ -225,5 +249,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script>
+<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script>
 </body></html>

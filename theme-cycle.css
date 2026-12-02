@@ -1,0 +1,59 @@
+#cycleView { color:var(--ink,#28263f); }
+#cycleContent { display:grid; gap:1rem; }
+#cycleMethod code { overflow-wrap:anywhere; }
+.cycle-section { margin-bottom:1rem; }
+.cycle-section h3 { font-size:1.06rem; margin:1.3rem 0 .65rem; }
+.cycle-section .cycle-heading { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.25rem 1rem; }
+.cycle-section .cycle-heading .ix-note { margin:.35rem 0; }
+.cycle-finding { margin:.8rem 0; padding:.65rem .85rem; background:#f2effa; border-left:3px solid #7962c1; line-height:1.55; font-size:.92rem; }
+.cycle-finding strong { color:#49378d; }
+.cycle-date { margin:.85rem 0; }
+.cycle-market { margin-top:.8rem; }
+.cycle-phase { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem .8rem; margin:.3rem 0; }
+.cycle-phase b { color:#4f4192; font-size:1.25rem; }
+.cycle-phase span,.cycle-diagnostics,.cycle-section small { color:var(--muted,#66677c); font-size:.85rem; line-height:1.55; }
+.cycle-numbers { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:.6rem; margin:1rem 0; }
+.cycle-numbers div { border-top:1px solid #dbd8e7; padding-top:.55rem; min-width:0; }
+.cycle-numbers dt { font-size:.82rem; color:var(--muted,#67667a); }
+.cycle-numbers dd { margin:.2rem 0 0; font-variant-numeric:tabular-nums; font-size:1rem; font-weight:620; }
+.cycle-numbers small { display:block; font-size:.78rem; }
+.cycle-node-list { display:flex; gap:.65rem; flex-wrap:wrap; }
+.cycle-node,.cycle-pick { padding:.75rem .85rem; border:1px solid #e1deeb; border-radius:.5rem; overflow-wrap:anywhere; }
+.cycle-node { flex:1 1 220px; background:#faf9fc; }
+.cycle-node h4,.cycle-pick h4 { font-size:1rem; margin:0; }
+.cycle-node p,.cycle-pick p { font-size:.88rem; line-height:1.55; margin:.32rem 0; }
+.cycle-picks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:.65rem; margin:.6rem 0; }
+.cycle-pick h4 { display:flex; gap:.5rem; flex-wrap:wrap; align-items:baseline; }
+.cycle-pick h4 span { font-weight:500; font-size:.82rem; color:#665394; }
+.cycle-seals { color:#4b485d; }
+.cycle-filters,.cycle-candidates-head { display:flex; gap:.6rem 1.2rem; flex-wrap:wrap; align-items:center; margin:.85rem 0 .45rem; }
+.cycle-filters label,.cycle-candidates-head label { display:flex; align-items:center; gap:.45rem; color:var(--muted,#66677c); font-size:.85rem; }
+.cycle-candidates-head h3 { margin:0; }
+.cycle-filters select,.cycle-candidates-head select { max-width:100%; }
+.cycle-period { margin-top:1.1rem; }
+.cycle-period h3 { margin:.5rem 0 .15rem; }
+.cycle-period.holdout h3 { color:#4a3988; }
+.cycle-period table { margin-top:.4rem; }
+.cycle-period td small,.cycle-period th small { display:block; }
+.cycle-period tbody th { text-align:left; }
+.cycle-period td { font-variant-numeric:tabular-nums; }
+#cycleMethod p,#cycleMethod li { font-size:.9rem; line-height:1.6; }
+@media(max-width:850px) {
+  .cycle-period .table-wrap { overflow:visible; }
+  .cycle-period table,.cycle-period tbody { display:block; white-space:normal; }
+  .cycle-period thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .cycle-period tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid #e1deeb; border-radius:.55rem; padding:.7rem; gap:.6rem; margin:.6rem 0; }
+  .cycle-period tbody th,.cycle-period td { display:block; border:0; padding:0; text-align:left; background:transparent; overflow-wrap:anywhere; }
+  .cycle-period tbody th { grid-column:1/-1; font-size:1rem; font-weight:620; color:#302a49; }
+  .cycle-period td::before { display:block; content:attr(data-col); color:var(--muted,#68677c); font-size:.78rem; }
+}
+@media(max-width:600px) {
+  .iex-switch { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .iex-switch button { padding:.55rem .25rem; }
+  .cycle-numbers { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cycle-filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .cycle-filters label { align-items:stretch; flex-direction:column; }
+  .cycle-period tr { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #cycleDate,.cycle-section select { font-size:1rem; min-width:0; }
+  body:has(#cycleView:not([hidden])) .snapshot strong { white-space:nowrap; }
+}

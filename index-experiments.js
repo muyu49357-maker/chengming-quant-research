@@ -8,7 +8,7 @@
     ? (signed && x > 0 ? '+' : '') + fmt(x, 2) + '%' : '—';
   const ratio = x => Number.isFinite(x) ? fmt(x, 2) + ' 倍' : '—';
   const safe = escapeHtml;
-  const phases = new Set(['results', 'signals', 'legacy']);
+  const phases = new Set(['cycle', 'results', 'signals', 'legacy']);
   let data, reportTask, tab, signal, dateValue, ticket = 0, legacyCalendar, focusThemes = false;
 
   function selectOptions(node, pairs) {
@@ -20,7 +20,7 @@
     return r.json();
   }
   function showNav(key, write) {
-    if (!phases.has(key)) key = 'results';
+    if (!phases.has(key)) key = 'cycle';
     tab = key;
     ticket++;
     for (const b of root.querySelectorAll('[data-ix-tab]')) {
@@ -30,7 +30,8 @@
     el('iexForward').hidden = tab !== 'results' || !data;
     el('iexSignals').hidden = tab !== 'signals' || !data;
     el('iexLegacy').hidden = tab !== 'legacy';
-    el('iexLoading').hidden = tab === 'legacy' || Boolean(data);
+    el('cycleView').hidden = tab !== 'cycle';
+    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || Boolean(data);
     el('iexRetry').hidden = true;
     if (write) {
       const u = new URL(location.href);
@@ -39,7 +40,11 @@
       history.replaceState(history.state, '', u);
     }
     if (tab !== 'legacy') focusThemes = false;
-    if (tab === 'legacy') {
+    if (tab === 'cycle') {
+      el('asofLabel').textContent = '收盘日期';
+      el('asof').textContent = '读取中';
+      dispatchEvent(new Event('cycle-enter'));
+    } else if (tab === 'legacy') {
       el('asofLabel').textContent = '信号日期';
       dispatchEvent(new Event('ix-workspace-changed'));
     } else {
@@ -53,7 +58,7 @@
     if (root.hidden) { ticket++; return; }
     const q = new URL(location.href).searchParams;
     focusThemes = q.get('panel') === 'themes';
-    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : 'results'), false);
+    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : 'cycle'), false);
   }
   function passCount(strategy) {
     return data.periods.filter(p => p.stats[strategy.id]?.pass === true).length;
@@ -282,6 +287,21 @@
     focusThemes = true;
     showNav('legacy',true);
   };
+  addEventListener('cycle-open-date', event => {
+    const url = new URL(location.href);
+    url.searchParams.set('cycleDate',event.detail.date);
+    history.replaceState(history.state,'',url);
+    showNav('cycle',true);
+    el('cycleView').scrollIntoView({block:'start'});
+  });
+  addEventListener('cycle-open-ladder', event => {
+    const url = new URL(location.href);
+    url.searchParams.set('date',event.detail.date);
+    url.searchParams.set('panel','themes');
+    history.replaceState(history.state,'',url);
+    focusThemes = true;
+    showNav('legacy',true);
+  });
   addEventListener('ix-day-ready', () => {
     if (focusThemes && tab === 'legacy') {
       focusThemes = false;
