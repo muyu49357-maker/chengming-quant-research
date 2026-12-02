@@ -27,7 +27,7 @@ window.DailyScreen = (() => {
     const section = element('section', null, 'full-scan');
     const header = element('div', null, 'card-head');
     const heading = element('div');
-    heading.append(element('h2', '全市场放量扫描'), element('p', '沪深北 A 股 · 研究台服务于收盘后自动运行放量近高（限涨幅）策略'));
+    heading.append(element('h2', '主板放量扫描'), element('p', '沪深主板 · 收盘后运行放量近高（限涨幅）策略'));
     const run = element('button', '读取最新扫描结果', 'scan-button');
     header.append(heading, run);
     const progress = element('p', '', 'caption');
@@ -43,25 +43,26 @@ window.DailyScreen = (() => {
         if (!response.ok) throw Error('HTTP ' + response.status);
         const info = await response.json();
         const r = info.result;
+        const picks = r ? r.stocks.filter(Quant.isMainBoard) : [];
         run.disabled = info.state === 'running';
         let message = '';
         if (info.state === 'running') {
           message = (info.stage || '正在扫描') + (info.total ? ' ' + info.done + ' / ' + info.total : '') + '。';
         } else if (info.state === 'error') message = '更新失败：' + info.error + '。';
-        progress.textContent = message + (r ? r.date + ' 收盘 · 股票名录 ' + r.universe + ' 只，可计算 ' + r.covered + ' 只，基础规则命中 ' + r.baseCount + ' 只，限涨幅后剩余 ' + r.stocks.length + ' 只。' : '等待最新扫描结果，稍后可重新读取。');
+        progress.textContent = message + (r ? r.date + ' 收盘 · '+(r.stockUniverse==='mainboard'?'主板':'归档原股票池')+'名录 ' + r.universe + ' 只，可计算 ' + r.covered + ' 只。主板限涨幅名单 ' + picks.length + ' 只。' : '等待最新扫描结果，稍后可重新读取。');
         timer = setTimeout(() => check(false), info.state === 'running' ? 3000 : 60000);
         if (r && r.date !== lastDate) {
           lastDate = r.date;
           results.replaceChildren();
-          if (!r.stocks.length) {
-            results.append(element('p', '当日全市场可计算股票中无符合条件的信号。', 'empty'));
+          if (!picks.length) {
+            results.append(element('p', '当日主板名单无符合条件的信号。', 'empty'));
             return;
           }
           const table = element('table');
           const tr = table.createTHead().insertRow();
           for (const title of ['股票 / 代码', '收盘价（元）','当日涨跌','成交量比','距 30 日高点','振幅']) tr.append(element('th',title));
           const body = table.createTBody();
-          for (const s of r.stocks) {
+          for (const s of picks) {
             const row = body.insertRow();
             const stock = row.insertCell();
             stock.className = 'stock';
@@ -139,7 +140,7 @@ window.DailyScreen = (() => {
     const footer = element('p', '每日收盘的全部命中股票都进入下一交易日开盘模拟。新仓总预算最多为信号日组合净值的 10%，在当日全部命中股票间等额分配。可用现金、开盘涨停或行情缺失会影响实际建仓，每笔持有 10 个交易日。', 'caption daily-foot');
     if (!state.archive) {
       state.archive = element('details', null, 'daily-archive');
-      state.archive.append(element('summary', '旧版全市场放量扫描'));
+      state.archive.append(element('summary', '放量近高策略 · 主板名单'));
       state.archive.ontoggle = () => {
         if (state.archive.open && !state.fullPanel) {
           state.fullPanel = fullMarketPanel();
@@ -196,7 +197,7 @@ window.DailyScreen = (() => {
       const day = dateSelect.value;
       const count = report.coverage[day];
       const limit = meta.stockCount || meta.universeCount;
-      dateStats.textContent = day + ' 收盘 · 当日行情覆盖 ' + count + (limit ? ' / ' + limit : '') + ' 只股票';
+      dateStats.textContent = day + ' 收盘 · 固定研究池的主板行情覆盖 ' + count + (limit ? ' / ' + limit : '') + ' 只股票';
       selectors.replaceChildren();
       for (const strategy of report.strategies) {
         const button = element('button', null, 'daily-choice');

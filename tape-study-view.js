@@ -79,14 +79,15 @@
         if(id!==requestId)return;
         if(answer.date!==day)throw Error('归档日期与所选日期不一致');
         const regime=weak?(answer.weak===true?'弱市日。':answer.weak===false?'非弱市日。':'盘面预热数据不足。'):'';
-        dailyNote.textContent=regime+(answer.sourceNote || '');
+        dailyNote.textContent=regime+(answer.stockUniverse==='mainboard'?'沪深主板独立排名。':'历史名单保留原排名中的沪深主板股票，空出的名额不递补。')+(answer.sourceNote || '');
         const names=new Map(lock.rules.map(r=>[r.id,r.name]));
         const rows=Object.entries(answer.strategies).map(([strategyId,g])=>{
           const name=names.get(strategyId) || strategyId;
           if(g.available===false)return [name,'—',g.reason || '预热行情不足'];
-          return [name,fmt(g.picks.length),g.picks.length?g.picks.map(r=>r.name+' '+r.code).join('、'):g.reason || '当天没有股票同时满足规则'];
+          const picks=g.picks.filter(Quant.isMainBoard);
+          return [name,fmt(picks.length),picks.length?picks.map(r=>r.name+' '+r.code).join('、'):(g.originalCount || g.picks.length)?'该日原始入选股票全部位于主板范围之外':g.reason || '当天没有股票同时满足规则'];
         });
-        dailyRows.replaceChildren(table(['盘面策略','收盘入选','股票名称与代码 / 筛选结果'],rows));
+        dailyRows.replaceChildren(table(['盘面策略','主板收盘入选','股票名称与代码 / 筛选结果'],rows));
       }catch(e){if(id===requestId)dailyNote.textContent=e.message;}
     }
     window.addEventListener('all-daily-date',e=>{selectedDay=e.detail.date;showDaily();});

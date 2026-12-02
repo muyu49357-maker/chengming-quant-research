@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -13,11 +13,49 @@
 <symbol id="dip" viewBox="0 0 24 24"><path d="m3 6 6 6 4-3 8 10m0-6v6h-6"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V4m7 16V9"/></symbol>
 </defs></svg>
-<header><div class="head-inner"><a class="brand" href="#overview"><span class="logo"><svg><use href="#brand"/></svg></span>澄明量化</a><nav aria-label="主导航"><button data-view="overview" class="active">全 A 策略对比</button><button data-view="daily">全 A 每日选股</button><button data-view="largecap">历史研究</button></nav><button class="import" id="importBtn" hidden><svg><use href="#upload"/></svg>导入日线</button></div></header>
+<header><div class="head-inner"><a class="brand" href="#overview"><span class="logo"><svg><use href="#brand"/></svg></span>澄明量化</a><nav aria-label="主导航"><button data-view="overview" class="active">全 A 策略对比</button><button data-view="daily">主板每日选股</button><button data-view="index-strategy">指数与超短</button><button data-view="largecap">历史研究</button></nav><button class="import" id="importBtn" hidden><svg><use href="#upload"/></svg>导入日线</button></div></header>
 <main>
 <div class="heading"><div><div class="context"><span class="live-dot"></span>A 股研究工作台</div><h1 id="title">策略总览</h1><p id="subtitle">检验选股信号，追踪组合表现。</p></div><div class="snapshot"><span id="asofLabel">最近行情</span><strong id="asof">载入中</strong></div></div>
 <p id="notice" role="status" hidden></p>
+<section id="indexStrategy" class="ix-workspace" hidden aria-label="主板指数策略与超短情绪">
+  <div class="ix-toolbar">
+    <label for="ixDate">信号日期</label>
+    <input id="ixDate" type="date" disabled>
+    <div class="ix-date-controls"><button type="button" id="ixPrevDate" disabled>上一交易日</button><button type="button" id="ixNextDate" disabled>下一交易日</button><button type="button" id="ixLatest" disabled>最新收盘</button></div>
+  </div>
+  <div class="ix-status" role="status"><span id="ixStatus">正在读取主板策略档案…</span> <button type="button" id="ixRetry" hidden>重新读取</button></div>
+  <div id="ixContent" hidden>
+    <p class="ix-sample" id="ixSampleLabel"></p>
+    <div class="ix-jump"><button type="button" id="ixSeeStocks">筛选股票</button><button type="button" id="ixSeeStats">查看出手胜率与盈亏比</button></div>
+    <div class="ix-grid">
+      <article class="card ix-market"><h2>指数环境</h2><div id="ixMarket"></div></article>
+      <article class="card"><h2>超短情绪</h2><div id="ixMood"></div></article>
+    </div>
+    <div class="card"><h2>主板连板梯队</h2><div id="ixLadder"></div></div>
+    <div class="card" id="ixScreen"><h2>主板股票筛选</h2>
+      <div class="ix-form">
+        <label>名单范围<select id="ixList"><option value="signals">策略入选</option><option value="ladder">连板观察</option></select></label>
+        <label>策略<select id="ixStrategy"><option value="">全部策略</option></select></label>
+        <label>上市市场<select id="ixExchange"><option value="">沪深主板</option><option value="SH">沪市主板</option><option value="SZ">深市主板</option></select></label>
+        <label>连板层级<select id="ixTier"><option value="">全部层级</option></select></label>
+        <label>超短情绪<select id="ixMoodFilter"><option value="">全部状态</option></select></label>
+        <label>出手统计口径<select id="ixCohort"><option value="setup">同情绪、同梯队</option><option value="strategy">全策略</option></select></label>
+        <label>最低已平仓样本（笔）<input type="number" min="0" step="1" id="ixMinClosed" placeholder="不限"></label>
+        <label>最低历史胜率（%）<input type="number" min="0" max="100" step="any" id="ixMinWin" placeholder="不限"></label>
+        <label>最低历史盈亏比（倍）<input type="number" min="0" step="any" id="ixMinPayoff" placeholder="不限"></label>
+        <label>股票名称或代码<input type="search" id="ixQuery" placeholder="名称或六位代码" autocomplete="off"></label>
+      </div>
+      <p class="ix-filter-result" id="ixCount" role="status"></p>
+      <div id="ixSmallStocks" class="ix-small-stocks"></div>
+      <div class="table-wrap ix-wide-stocks"><table aria-label="筛选结果"><thead><tr><th>股票 / 代码</th><th>当日涨跌</th><th>相对指数（百分点）</th><th>量比</th><th>连板层级</th><th>入选策略</th><th>历史出手胜率</th><th>历史盈亏比</th></tr></thead><tbody id="ixStocks"></tbody></table></div>
+      <div class="ix-paging" id="ixPaging" hidden><span id="ixPage"></span><button type="button" id="ixPrev">上一页</button><button type="button" id="ixNext">下一页</button></div>
+    </div>
+    <div class="card" id="ixPerformance"><h2>历史出手表现</h2><p id="ixStatScope" class="ix-note"></p><div id="ixStats"></div><p class="ix-note" id="ixStatMethod"></p></div>
+    <details class="card ix-method"><summary>策略规则、交易假设与行情来源</summary><div id="ixMethod"></div><p id="ixLedgerLink" hidden><a href="api/index-strategy/trades.csv" download="沪深主板指数策略模拟出手记录.csv">下载全部归档模拟出手记录（CSV）</a></p></details>
+  </div>
+</section>
 <section id="universeReport" class="all-stack" aria-label="全A独立回测">
+  <p class="ix-archive-scope">本页冻结回测沿用各报告所列的原始股票池。<a href="#index-strategy">查看沪深主板指数策略与出手表现</a></p>
   <section id="payoff" class="card study-report" aria-labelledby="payoffTitle">
     <div class="card-head"><div><h2 id="payoffTitle">盈亏比与组合收益</h2><p>每笔盈利交易平均赚多少，除以每笔亏损交易平均亏多少。两者均按已平仓股票的扣费收益率计算。</p></div></div>
     <p class="study-finding" id="payoffFinding" role="status">正在读取冻结策略的分段结果…</p>
@@ -96,7 +134,7 @@
         <label>最低涨幅（%）<input type="number" step="any" id="liveMin" value="0"></label>
         <label>最低成交额（亿元）<input type="number" min="0" step="any" id="liveAmount" value="1"></label>
         <label>相对沪深 300<select id="liveRelative"><option value="all">不限强弱</option><option value="above">强于指数</option><option value="below">弱于指数</option></select></label>
-        <label>交易所<select id="liveExchange"><option value="">沪深北全部</option><option value="SH">沪市</option><option value="SZ">深市</option><option value="BJ">北交所</option></select></label>
+        <label>交易所<select id="liveExchange"><option value="">沪深主板</option><option value="SH">沪市主板</option><option value="SZ">深市主板</option></select></label>
         <label>排列顺序<select id="liveSort"><option value="amount">成交额从高到低</option><option value="change">涨幅从高到低</option><option value="volumeRatio">盘口量比从高到低</option></select></label>
         <label>查找股票<input type="search" id="liveSearch" placeholder="名称或代码"></label>
       </div>
@@ -119,7 +157,7 @@
   <summary><strong>新增盘面策略的当日名单</strong><span id="studyDailyDate"></span></summary>
   <p class="caption" id="studyDailyNote" role="status"></p><div class="table-wrap" id="studyDailyRows"></div>
 </details>
-<section id="allDailyMount" hidden aria-label="全A每日选股"></section>
+<section id="allDailyMount" hidden aria-label="主板每日选股"></section>
 <div id="archiveMenu" class="archive-menu" hidden><a href="#largecap">100 只股票四年回测</a><a href="#largecapdaily">100 只股票每日名单</a><a href="#archive">早期放量实验</a><a href="#portfolio">早期模拟持仓</a></div>
 <section id="comparison" aria-label="独立区间策略比较">
   <section class="card compare-card">
@@ -141,5 +179,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script>
+<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script><script src="index-strategy.js"></script>
 </body></html>

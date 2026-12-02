@@ -23,13 +23,14 @@ async function showLanAccess(){
 showLanAccess();
 function modal(title,body){$('dlgTitle').textContent=title;$('dlgBody').innerHTML=body;if(!$('dialog').open)$('dialog').showModal();}
 function view(name){
-  selectedView=['overview','daily','largecap','largecapdaily','archive','signals','portfolio'].includes(name)?name:'overview';
-  const names={overview:['全 A 策略对比','按策略和区间比较实测盈亏比、日期命中率、扣费收益和最大回撤。'],daily:['全 A 每日选股','按最新已收盘行情，在沪深北 A 股中筛选全部命中股票。'],largecap:['历史研究','100 只固定股票的四年独立回测。'],largecapdaily:['历史研究','100 只固定股票的每日名单。'],archive:['历史实验','原放量近高策略的历史回看，可调整参数或导入日线。'],signals:['信号选股','按信号日查看候选股票与入选因子。'],portfolio:['模拟组合','旧版放量近高实验的模拟明细。']};
+  selectedView=['overview','daily','index-strategy','largecap','largecapdaily','archive','signals','portfolio'].includes(name)?name:'overview';
+  const names={'index-strategy':['指数与超短选股','跟随沪深 300 的收盘走势，结合沪深主板的短线情绪和连板梯队筛选股票。'],overview:['全 A 策略对比','按策略和区间比较实测盈亏比、日期命中率、扣费收益和最大回撤。'],daily:['主板每日选股','按所选交易日的收盘盘面，筛选沪深主板股票并核对模拟结果。'],largecap:['历史研究','100 只固定股票的四年独立回测。'],largecapdaily:['历史研究','100 只固定股票的每日名单。'],archive:['历史实验','原放量近高策略的历史回看，可调整参数或导入日线。'],signals:['信号选股','按信号日查看候选股票与入选因子。'],portfolio:['模拟组合','旧版放量近高实验的模拟明细。']};
   [$('title').textContent,$('subtitle').textContent]=names[selectedView];
   const legacy=['archive','signals','portfolio'].includes(selectedView);
   $('universeReport').hidden=selectedView!=='overview';$('allDailyMount').hidden=selectedView!=='daily';
+  $('indexStrategy').hidden=selectedView!=='index-strategy';
   $('comparison').hidden=selectedView!=='largecap';$('dailyPage').hidden=selectedView!=='largecapdaily';
-  $('archiveMenu').hidden=['overview','daily'].includes(selectedView);
+  $('archiveMenu').hidden=['overview','daily','index-strategy'].includes(selectedView);
   $('legacyControls').hidden=!legacy;$('importBtn').hidden=!legacy;
   $('asofLabel').textContent=legacy?'实验行情快照':'最近行情';
   $('asof').textContent=legacy?(data?.dates.at(-1)||'载入中'):(window.marketAsOf||'载入中');
@@ -38,6 +39,9 @@ function view(name){
     $('asofLabel').textContent='对比行情截至';$('asof').textContent=window.allReportEnd||'载入中';
   }else if(selectedView==='daily'){
     $('asofLabel').textContent='最近收盘';$('asof').textContent=window.allLiveEnd||'载入中';
+  }
+  if(selectedView==='index-strategy'){
+    $('asofLabel').textContent='信号日期';$('asof').textContent='读取中';
   }
   const active=$('archiveMenu').hidden?selectedView:'largecap';
   document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.view===active);b.setAttribute('aria-pressed',String(b.dataset.view===active));});

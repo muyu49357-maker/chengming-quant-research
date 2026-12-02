@@ -12,7 +12,7 @@
   window.PaperDaily = function mountPaper(container) {
     const card=el('section',null,'card paper-panel');
     const h=el('div',null,'card-head');const title=el('div');
-    title.append(el('h2','前向模拟账本'));const sub=el('p','正在读取本地账本…');title.append(sub);h.append(title);
+    title.append(el('h2','主板前向模拟账本'));const sub=el('p','正在读取模拟账本…');title.append(sub);h.append(title);
     const summary=el('div',null,'paper-counts');
     const nav=el('p',null,'caption');const note=el('p',null,'caption');
     const filter=el('select');filter.setAttribute('aria-label','筛选模拟状态');

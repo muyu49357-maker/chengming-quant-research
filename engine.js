@@ -1,11 +1,16 @@
 /* Event-based, cash-limited paper portfolio. Prices are never sent to a broker. */
 (function (root) {
   const freezeDate = '2026-09-08';
+  function isMainBoard({code, exchange}) {
+    if (typeof code !== 'string') return false;
+    return ((!exchange || exchange === 'SH') && /^(600|601|603|605)\d{3}$/.test(code)) ||
+      ((!exchange || exchange === 'SZ') && /^(000|001|002|003)\d{3}$/.test(code));
+  }
   function matches(event, rule) {
     return rule === 'base' || (event.highDistance <= 1 && event.change <= 8);
   }
   function rank(events, rule) {
-    return events.filter(e => matches(e, rule)).sort((a,b) => a.highDistance-b.highDistance || b.volumeRatio-a.volumeRatio || a.code.localeCompare(b.code));
+    return events.filter(e => isMainBoard(e) && matches(e, rule)).sort((a,b) => a.highDistance-b.highDistance || b.volumeRatio-a.volumeRatio || a.code.localeCompare(b.code));
   }
   function simulate(data, options) {
     const {rule, windowSize, hold, cost, forward} = options;
@@ -104,6 +109,6 @@
     if(!first)throw Error('至少一只股票需要 30 个交易日行情');
     return {dates:[...dateSet].sort().filter(d=>d>=first),events,benchmark:[],coveredCount:groups.size,imported:true};
   }
-  const lib={rank,simulate,importDaily,freezeDate};
+  const lib={rank,simulate,importDaily,freezeDate,isMainBoard};
   if(typeof module==='object' && module.exports)module.exports=lib;else root.Quant=lib;
 })(globalThis);

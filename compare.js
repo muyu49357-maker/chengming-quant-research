@@ -98,7 +98,7 @@
     const date=r.dates.at(-1);
     window.marketAsOf=date;
     if(['largecap','largecapdaily'].includes(selectedView))$('asof').textContent=date;
-    $('dailyPreviewDate').textContent=date+' · 沪深固定研究池 '+d.stocks.length+' 只，当日有行情 '+r.coverage[date]+' 只';
+    $('dailyPreviewDate').textContent=date+' · 原固定研究池中的沪深主板 '+d.stocks.length+' 只，当日有行情 '+r.coverage[date]+' 只';
     $('dailyPreview').innerHTML=r.strategies.map(s=>{
       const picks=r.daily[date][s.id];
       return '<button data-strategy="'+s.id+'"><strong>'+escapeHtml(s.name)+'</strong><b>'+picks.length+' 只命中</b><small>'+escapeHtml(picks.slice(0,2).map(p=>p.name).join('、')||'当日没有符合条件的股票')+'</small></button>';
@@ -124,7 +124,9 @@
     try {
       const st=await json('/api/daily/fresh/status');
       if(st.latestDate && (dailyReport==null || st.version!==dailyVersion)){
-        const d=await json('/api/daily/fresh');dailyReport=Validation.runFresh(d);dailyMarket=d;
+        const d=await json('/api/daily/fresh');
+        dailyMarket={...d,stocks:d.stocks.filter(Quant.isMainBoard)};
+        dailyReport=Validation.runFresh(dailyMarket);
         dailyVersion=st.version;renderDaily();
       }
       const notes={refreshing:'正在检查最新收盘行情…',ready:'已完成行情检查',idle:'等待下一次行情检查',error:'更新失败，保留最近一次成功的名单'};

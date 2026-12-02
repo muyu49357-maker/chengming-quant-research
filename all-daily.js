@@ -48,7 +48,7 @@ window.AllMarketDaily = (() => {
       <p class="caption" data-ui="progress" role="status"></p>
       <p class="tape-notice" data-ui="notice" role="status" hidden></p>
       <div data-ui="day" hidden><p class="caption" data-ui="sourceSummary"></p>
-        <section class="tape-market"><div class="tape-section-title"><h3>当日盘面</h3><strong class="tape-regime" data-ui="regime"></strong></div>
+        <section class="tape-market"><div class="tape-section-title"><h3>全 A 盘面参考</h3><strong class="tape-regime" data-ui="regime"></strong></div>
           <div class="tape-market-grid">
             <div class="tape-distribution"><span>上涨 / 平盘 / 下跌家数</span><b data-ui="distribution"></b>
               <div class="tape-breadth-bar" aria-hidden="true"><i></i><i></i><i></i></div><small data-ui="coverage"></small></div>
@@ -57,12 +57,12 @@ window.AllMarketDaily = (() => {
             <div><span>沪深 300 距 20 日高点</span><b data-ui="drawdown"></b><small>相对最高收盘点位</small></div>
           </div><p class="caption" data-ui="regimeRule"></p></section>
         <section class="tape-selection"><h3>选股方式</h3>
-          <div class="tape-modes" role="group" aria-label="选股方式"><button value="market">全市场条件选股</button><button value="follow">跟随当日盘面</button><button value="manual">固定策略</button></div>
+          <div class="tape-modes" role="group" aria-label="选股方式"><button value="market">主板条件选股</button><button value="follow">跟随当日盘面</button><button value="manual">固定策略</button></div>
           <div data-ui="strategies" class="daily-strategies" role="group" aria-label="固定选股策略" hidden></div>
           <p class="tape-rule" data-ui="rule"></p>
           <div class="fixed-diagnostics" data-ui="fixed" hidden><strong data-ui="fixedReason" role="status"></strong>
             <div data-ui="gates" class="fixed-gates"></div>
-            <details data-ui="steps"><summary>逐项筛选 · 各条件剩余股票数</summary><ol data-ui="stepList"></ol></details></div>
+            <details data-ui="steps"><summary>归档诊断 · 原股票池各条件剩余数</summary><ol data-ui="stepList"></ol></details></div>
           <div class="tape-filters">
             <label data-ui="rangeFilter">当日涨跌幅（%）<span class="tape-limit"><input data-ui="min" aria-label="最低涨跌幅" type="number" step="any" value="0" placeholder="不限"><span>至</span><input data-ui="max" aria-label="最高涨跌幅" type="number" step="any" placeholder="不限"></span></label>
             <label data-ui="volumeFilter">最低量比（倍）<input data-ui="volume" type="number" min="0" step="any" value="1.5" placeholder="不限"></label>
@@ -98,7 +98,7 @@ window.AllMarketDaily = (() => {
       if (container.hidden) return;
       document.getElementById('asofLabel').textContent = '选股日期';
       document.getElementById('asof').textContent = chosenDate || '载入中';
-      document.getElementById('subtitle').textContent = '按所选交易日的收盘盘面筛票，逐只核对模拟结果。';
+      document.getElementById('subtitle').textContent = '按所选交易日的收盘盘面筛选沪深主板股票，逐只核对模拟结果。';
     }
     function neighbors() {
       const dates = calendar?.dates || [];
@@ -167,7 +167,7 @@ window.AllMarketDaily = (() => {
         const raw=counts?.at(-1);
         if (unmet.length && n===0) {
           messages.push('当日无信号。'+unmet.join('；')+'。');
-          if (Number.isInteger(raw)) messages.push('个股价格与趋势条件通过 '+number(raw)+' 只。');
+          if (Number.isInteger(raw)) messages.push('原股票池中，价格与趋势条件通过 '+number(raw)+' 只。');
         } else if(n===0 && raw===0) messages.push('当日无信号。没有股票同时满足价格和趋势条件。');
         const mark=v=>v==null?'缺数据':v?'通过':'未通过';
         gates.push('日期窗口 '+mark(inWindow)+'（'+day+' 日）',
@@ -178,10 +178,10 @@ window.AllMarketDaily = (() => {
         if (i>=0) messages.push('当日无信号。'+(i===0?'没有股票满足「'+labels[i]+'」':number(counts[i-1])+' 只通过前面各项，其中 0 只满足「'+labels[i]+'」')+'。');
       }
       if (available && !messages.length) {
-        if (n===0) messages.push('当日无信号。完整筛选得到 0 只股票。');
+        if (n===0) messages.push('当日沪深主板名单为 0 只。');
         else {
           const closed=group.closed || 0;
-          messages.push('当日原始入选 '+number(n)+' 只。');
+          messages.push('当日主板入选 '+number(n)+' 只。');
           if (closed) messages.push('已平仓 '+number(closed)+' 只，其中 '+number(group.wins)+' 只扣费盈利。');
           if (group.open) messages.push(number(group.open)+' 只模拟持有中。');
           if (group.pending) messages.push(number(group.pending)+' 只等待下一交易日开盘。');
@@ -217,8 +217,8 @@ window.AllMarketDaily = (() => {
       ui.budgetFilter.hidden=market || id !== 'risk' || !snapshot || (!snapshot.budgetSlots && !(snapshot.kind === 'forward' && s?.matching === 0));
       ui.sourceSummary.textContent = snapshot?.kind==='recent' ? (snapshot.sourceNote || '近期行情按可取得的股票池回放。')
         : snapshot?.kind==='forward' && mode!=='manual' ? '当日固定策略名单已留档。当前盘面筛选使用所选日期的收盘行情。' : '';
-      ui.rule.textContent = market ? '从当日沪深北 A 股有效行情中筛选。量比为当日成交量除以前 20 根有效日线的平均成交量。'
-        : (mode === 'follow' ? (id ? '当日盘面选用' + method(id).name + '。' : '当日盘面缺少可用入选规则。') : '')
+      ui.rule.textContent = market ? '从沪深主板有效行情中筛选。量比为当日成交量除以前 20 根有效日线的平均成交量。'
+        : '选股范围为沪深主板。'+(mode === 'follow' ? (id ? '当日盘面选用' + method(id).name + '。' : '当日盘面缺少可用入选规则。') : '')
           + (s?.rule || method(id).rule);
     }
     function metric(label,value,detail) {
@@ -235,10 +235,10 @@ window.AllMarketDaily = (() => {
       ui.definition.textContent = market ? '信号日后第一个交易日开盘模拟进入，第二个交易日收盘退出，双边扣费合计 0.31%。'
         : '按所选策略的模拟进出规则扣费，盈利记为命中。只统计已平仓的股票。'+(method(id).exit?'退出方式为'+method(id).exit+'。':'');
       if (!market && group?.available===false) {resetResult(group.availabilityNote || '该日指标历史不足，无法生成可靠名单。');return;}
-      if (!market && mode==='follow' && !id) {resetResult('当日盘面没有触发跟随规则。可切换至全市场条件选股或固定策略。');return;}
+      if (!market && mode==='follow' && !id) {resetResult('当日盘面没有触发跟随规则。可切换至主板条件选股或固定策略。');return;}
       if (!market && !group) {resetResult('该日没有可核验的完整策略名单。'); return;}
       if (market && !tape) {resetResult(tapeError ? '读取全市场逐股行情失败，'+tapeError : '正在读取当日全市场行情…'); return;}
-      const raw = market ? tape.rows : (group?.picks || []);
+      const raw = market ? tape.rows.filter(Quant.isMainBoard) : (group?.picks || []);
       const optional = input => input.value === '' ? null : input.valueAsNumber;
       const min=optional(ui.min), max=optional(ui.max), volume=optional(ui.volume);
       if (market && ([ui.min,ui.max,ui.volume].some(input=>input.validity.badInput) || (min!=null && max!=null && min>max) || (volume!=null && volume<0))) {
@@ -265,15 +265,14 @@ window.AllMarketDaily = (() => {
       else if (!closed.length && unavailable && !open) rate='待核验';
       ui.asOf.textContent=(market?tape.asOf:snapshot.asOf) ? '验证截至 '+(market?tape.asOf:snapshot.asOf) : '';
       ui.metrics.replaceChildren(metric('所选日个股命中率',rate,closed.length ? '扣费盈利 '+number(wins)+' / 已平仓 '+number(closed.length)+' 只' : count ? missed===count ? '当日入选股均未成交' : '已平仓样本为零' : raw.length ? '当前附加条件匹配 0 只' : '当日未产生入选名单'),
-        metric('符合当前条件',number(count)+' 只',(market?'当日全市场 ':'策略原始信号 ')+number(raw.length)+' 只'),
+        metric('符合当前条件',number(count)+' 只',(market?'当日主板行情 ':'主板策略信号 ')+number(raw.length)+' 只'),
         metric('待验证',number(open)+' 只','含待开盘及持有中'),metric(market?'未成交 / 退出受限':unavailable?'未成交 / 待核验':'未成交',market || unavailable?number(missed)+' / '+number(unavailable):number(missed)+' 只','从命中率分母剔除'));
       const dates=mode==='follow' ? calendar?.followDateStats : calendar?.signalDateStats?.[id];
       const settled=count>0 && closed.length>0 && closed.length+missed===count;
       const mean=settled?closed.reduce((sum,r)=>sum+r.netReturn,0)/closed.length:null;
       const decision=settled ? '当前筛选的日期判定为'+(mean>0?'命中':'未命中')+'，已平仓股票等权平均净收益 '+pct(mean,true)+'。' : unavailable ? '部分股票缺行情或在规定时点无法成交，本日整组命中情况待核验。' : open ? '当前筛选的日期判定待结算。' : '';
-      ui.cohort.textContent = !market && dates ? (mode==='follow'?'2022–2025 年按每日盘面切换策略的历史日期命中率 ':'2022–2025 年固定策略「'+method(id).name+'」的日期命中率 ')+pct(dates.rate)+'（'+number(dates.hitDays)+' / '+number(dates.settledDays)+' 个已结算信号日）。某日全部信号处理完毕且已平仓股票的平均净收益为正，即为命中日。此值按完整策略名单计算。' : '';
+      ui.cohort.textContent = !market && dates ? (mode==='follow'?'2022–2025 年按每日盘面切换策略的主板日期命中率 ':'2022–2025 年固定策略「'+method(id).name+'」的主板日期命中率 ')+pct(dates.rate)+'（'+number(dates.hitDays)+' / '+number(dates.settledDays)+' 个已结算信号日）。按原模拟成交记录保留主板股票，逐日计算已平仓股票等权平均净收益；严格大于零记为命中。' : '';
       ui.cohort.textContent = decision + ui.cohort.textContent;
-      if (mode==='follow' && dates) ui.cohort.textContent += ' 盘面切换规则为本次新增，此处按原策略已记录的逐笔结果回顾。';
       const labels=['股票 / 代码','交易所','收盘价（元）','当日涨跌',market?'量比（倍）':method(id).factor,'模拟状态','扣费净收益','模拟进入日','模拟退出日'];
       tableHead.replaceChildren(...labels.map(l=>el('th',l)));
       page=Math.min(page,Math.max(0,Math.ceil(count/pageSize)-1));

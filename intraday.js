@@ -21,7 +21,7 @@
     page=Math.min(page,Math.max(0,Math.ceil(picks.length/size)-1));
     const start=page*size, end=Math.min(start+size,picks.length);
     ui.Count.textContent=invalid?'请输入有效数字，成交额下限须大于等于零。'
-      :snapshot?'符合盘口条件 '+num(picks.length,0)+' 只 · 当期有效报价 '+num(snapshot.covered,0)+' 只':'';
+      :snapshot?'符合盘口条件 '+num(picks.length,0)+' 只 · 主板有效报价 '+num(rows.length,0)+' 只':'';
     const frag=document.createDocumentFragment();
     for(const r of picks.slice(start,end)) {
       const tr=document.createElement('tr');
@@ -45,9 +45,9 @@
       const res=await pagesFetch('/api/all/intraday',{cache:'no-store'});
       const data=await res.json();
       if(!res.ok || !Array.isArray(data.rows))throw Error(data.error||'行情源未返回可用报价');
-      snapshot=data;page=0;
+      snapshot={...data,rows:data.rows.filter(Quant.isMainBoard)};page=0;
       ui.Market.textContent=(data.stale?'旧快照 · ':'')+data.sessionLabel+' · '+time(data.asOf)+' 北京时间';
-      let meta=data.source+' · 已覆盖 '+num(data.covered,0)+' / '+num(data.universe,0)+' 只';
+      let meta=data.source+' · 主板有效报价 '+num(snapshot.rows.length,0)+' 只 · 全 A 报价覆盖 '+num(data.covered,0)+' / '+num(data.universe,0)+' 只';
       if(data.index)meta+=' · 沪深 300 '+percent(data.index.change)+'（'+time(data.index.quoteTime)+'）';
       else meta+=' · 沪深 300 同期报价缺失';
       ui.Meta.textContent=meta+'。'+(data.warning||'');
