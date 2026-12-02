@@ -30,13 +30,14 @@ self.onmessage=async({data:request})=>{
     const response=await pagesFetch('/api/validation/long');
     if(!response.ok)throw Error('行情读取失败 HTTP '+response.status);
     const bars=await response.json();
-    report=Validation.runFresh(bars,{retainDaily:true,retainTrades:true});
+    if(bars.windowUnavailable)throw Error('该固定股票池没有窗口内可复核的区间。');
+    report=bars.windowReport || Validation.runFresh(bars,{retainDaily:true,retainTrades:true});
     const results={};
     for(const s of report.strategies){
       const r=report.results[s.id];
       const {closed,positions,perDay,...summary}=r;
       results[s.id]={...summary,years:byYear(r.curve,closed)};
     }
-    self.postMessage({type:'report',report:{dates:report.dates,strategies:report.strategies,benchmark:report.benchmark,results},market:{start:bars.start,end:bars.end,meta:bars.meta,stockCount:bars.stocks.length}});
+    self.postMessage({type:'report',report:{dates:report.dates,strategies:report.strategies,benchmark:report.benchmark,results},market:{start:bars.start,end:bars.end,meta:bars.meta,stockCount:bars.stockCount??bars.stocks.length}});
   }catch(error){self.postMessage({type:'error',message:error.message});}
 };

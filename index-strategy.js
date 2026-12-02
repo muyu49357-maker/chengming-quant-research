@@ -143,11 +143,11 @@
       return '<article><div class="ix-stat-head"><strong>' + safe(stock.name) + ' <small>' +
         safe(stock.code) + '</small></strong><b>' + safe(tierName(stock.streak)) + '</b></div><p>' +
         (stock.exchange === 'SH' ? '沪市主板' : '深市主板') + ' · 当日 ' + percent(stock.change, true) +
-        ' · 较指数 ' + excess(stock) + ' 个百分点</p>' + (details || '<p>当日连板观察股，未入选所列策略。</p>') + '</article>';
+        ' · 较指数 ' + excess(stock) + ' 个百分点</p>' + (details || '<p>当日连板观察股，未入选所列策略。</p>') + researchCandles.markup(stock.code,stock.name,day.date,stock.strategies.length>0) + '</article>';
     }).join('') || '<p class="ix-note">' + empty + '</p>';
     el('ixStocks').innerHTML = visible.map(stock =>
       '<tr><td><b>' + safe(stock.name) + '</b><small>' + safe(stock.code) + ' · ' + (stock.exchange === 'SH' ? '沪市主板' : '深市主板') +
-      '</small></td><td>' + percent(stock.change, true) + '</td><td>' + excess(stock) + '</td><td>' +
+      '</small>'+researchCandles.markup(stock.code,stock.name,day.date,stock.strategies.length>0)+'</td><td>' + percent(stock.change, true) + '</td><td>' + excess(stock) + '</td><td>' +
       number(stock.volumeRatio, 2) + '</td><td>' + safe(tierName(stock.streak)) + '</td><td>' +
       paint(stock.strategies, id => safe(strategyNames.get(id) || id)) + '</td><td>' +
       paint(stock.strategies, id => winSummary(tradeHistory(stock, id))) +

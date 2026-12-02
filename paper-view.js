@@ -28,12 +28,13 @@
     function render() {
       if(!data)return;
       const days=data.days, last=days.at(-1), c=data.counts;
+      if(!last){sub.textContent='近五年内没有归档观测日。';more.hidden=true;return;}
       sub.textContent=days[0].date+' 开始 · 截至 '+data.asOf+' 收盘 · '+data.primary.name;
       summary.replaceChildren();
       for(const [label,value] of [['累计入选',c.total],['待下个开盘',c.pending],['模拟持有',c.held],['未成交',c.missed],['已结束',c.closed]]) {
         const span=el('span',label+' ');span.append(el('b',num(value)));summary.append(span);
       }
-      nav.textContent='当日新增信号 '+num(last.signals)+' 只，收盘净值 '+Number(data.equity).toFixed(4)+'，累计模拟收益 '+pct(data.equity-1)+'。';
+      nav.textContent=data.windowNote || '当日新增信号 '+num(last.signals)+' 只，收盘净值 '+Number(data.equity).toFixed(4)+'，累计模拟收益 '+pct(data.equity-1)+'。';
       const gaps=(data.gaps||[]).map(g=>g.sessions==null
         ?g.after+' 之后至 '+g.before+' 之前（超出日历窗口）'
         :g.start+(g.end!==g.start?' 至 '+g.end:'')+'（'+g.sessions+' 个交易日）');

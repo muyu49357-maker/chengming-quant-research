@@ -1,0 +1,35 @@
+#heatView { display:grid; gap:1rem; }
+#heatView[hidden] { display:none; }
+.heat-anchor,.heat-stock { color:#483982; font:inherit; font-weight:600; }
+.heat-anchor { font-size:.88rem; }
+.heat-stock { border:1px solid #d5d0e6; background:#fff; border-radius:.4rem; padding:.35rem .65rem; margin-top:.3rem; }
+#heatMethod,#heatRules { max-width:85ch; }
+#heatRules { line-height:1.65; font-size:.9rem; }
+#heatChartPane { min-width:0; scroll-margin:1rem; }
+.hc-bar { display:flex; gap:.55rem 1rem; align-items:center; flex-wrap:wrap; }
+.hc-bar label { display:flex; align-items:center; gap:.35rem; font-size:.85rem; }
+.hc-controls { display:flex; gap:.4rem; flex-wrap:wrap; }
+.hc-controls button { border:1px solid #d6d2e1; border-radius:.38rem; background:white; padding:.37rem .7rem; color:#48445d; }
+.hc-controls button[aria-pressed=true] { border-color:#55419c; color:white; background:#55419c; }
+#hcSymbol { max-width:min(100%,19rem); }
+#hcInput { max-width:7.6rem; min-height:2rem; padding:.2rem .5rem; }
+#hcPlot { display:block; width:100%; height:clamp(240px,35vw,360px); touch-action:pan-y; background:#fff; border-block:1px solid #e4e1eb; outline-offset:2px; margin:.6rem 0; }
+#hcQuote { font-variant-numeric:tabular-nums; min-height:2.2em; line-height:1.6; color:#423e55; }
+.hc-mark { display:inline-flex; align-items:center; gap:.3rem; margin-right:.8rem; }
+.hc-mark i { display:inline-block; border-radius:50%; width:8px; height:8px; }
+.hc-dialog { width:min(960px,96vw); max-height:92vh; overflow:auto; padding:1.2rem; border:0; border-radius:.75rem; }
+.hc-dialog::backdrop { background:rgba(23,24,48,.56); }
+#heatView .ix-stages summary,#heatPopularity summary { cursor:pointer; }
+.heat-rank-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); list-style:none; padding:0; gap:.4rem .85rem; }
+.heat-rank-list li { font-size:.88rem; }
+.heat-rank-list strong { display:inline-block; min-width:2.3rem; color:#57448f; }
+@media(max-width:600px){#hcPlot{height:265px}.hc-bar{gap:.4rem}#hcQuote{min-height:3.4em}.hc-dialog{padding:.7rem}#heatResults select{max-width:100%}#heatView .ix-toolbar input{max-width:100%}}
+#heatChartPane .hc-bar>label { white-space:nowrap; min-width:0; }
+#hcSymbol { min-width:0; }
+@media(max-width:600px){
+  #heatChartPane .hc-bar>label { width:100%; }
+  #hcSymbol { flex:1; max-width:100%; }
+  #heatChartPane .cycle-heading { gap:.6rem; }
+}
+#heatAcross>summary { font-weight:650; cursor:pointer; }
+.heat-link { padding:0; color:#49377f; background:none; border:0; font:inherit; text-align:left; text-decoration:underline; text-underline-offset:3px; }

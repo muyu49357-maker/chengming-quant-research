@@ -99,6 +99,12 @@
     daily.ontoggle=showDaily;window.addEventListener('research-view',visibility);visibility();
   }
   window.ResearchStudy={get,fmt,pct,el,table,options,json,equityFigure,setupDaily};
+  if (!get('studyControls')) {
+    setupDaily({prefix:'study',base:'/api/all/tape-study'});
+    setupDaily({prefix:'weakStudy',base:'/api/all/weak-study',weak:true});
+    setupDaily({prefix:'payoff',base:'/api/all/payoff',weak:true});
+    return;
+  }
   function setup(spec){
     const {base,weak,prefix,rootId,contentId,findingId}=spec;
     const documentRoot=get(rootId), finding=get(findingId), content=get(contentId), downloads=base+'-trades.csv';

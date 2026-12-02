@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"><link rel="stylesheet" href="heat-study.css"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -13,17 +13,38 @@
 <symbol id="dip" viewBox="0 0 24 24"><path d="m3 6 6 6 4-3 8 10m0-6v6h-6"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V4m7 16V9"/></symbol>
 </defs></svg>
-<header><div class="head-inner"><a class="brand" href="#overview"><span class="logo"><svg><use href="#brand"/></svg></span>澄明量化</a><nav aria-label="主导航"><button data-view="overview" class="active">全 A 策略对比</button><button data-view="daily">主板每日选股</button><button data-view="index-strategy">指数与超短</button><button data-view="largecap">历史研究</button></nav><button class="import" id="importBtn" hidden><svg><use href="#upload"/></svg>导入日线</button></div></header>
+<header><div class="head-inner"><a class="brand" href="#overview"><span class="logo"><svg><use href="#brand"/></svg></span>澄明量化</a><nav aria-label="主导航"><button data-view="overview" class="active">五年策略对比</button><button data-view="daily">主板每日选股</button><button data-view="index-strategy">指数与超短</button><button data-view="largecap">历史研究</button></nav><button class="import" id="importBtn" hidden><svg><use href="#upload"/></svg>导入日线</button></div></header>
 <main>
 <div class="heading"><div><div class="context"><span class="live-dot"></span>A 股研究工作台</div><h1 id="title">策略总览</h1><p id="subtitle">检验选股信号，追踪组合表现。</p></div><div class="snapshot"><span id="asofLabel">最近行情</span><strong id="asof">载入中</strong></div></div>
 <p id="notice" role="status" hidden></p>
 <section id="indexStrategy" class="ix-workspace" hidden aria-label="主板指数策略与超短情绪">
   <div class="iex-switch" role="group" aria-label="指数研究视图">
-    <button type="button" data-ix-tab="cycle" aria-pressed="true">情绪周期与补涨龙</button>
+    <button type="button" data-ix-tab="heat" aria-pressed="true">封板、人气与 K 线</button>
+    <button type="button" data-ix-tab="cycle" aria-pressed="false">情绪周期与补涨龙</button>
     <button type="button" data-ix-tab="results" aria-pressed="false">指数策略回测</button>
     <button type="button" data-ix-tab="signals" aria-pressed="false">指数策略每日入选</button>
     <button type="button" data-ix-tab="legacy" aria-pressed="false">盘面与题材</button>
   </div>
+  <section id="heatView" hidden aria-label="封板、人气与低位补涨研究">
+    <section class="card cycle-section"><div class="cycle-heading"><div><h2>断板后的低位补涨</h2><p class="ix-note">用收盘时已知的封板质量、主板炸板率、交易人气和沪深 300 走势逐日选股。</p></div><a class="heat-anchor" href="#heatResults">查看分段实测 ↓</a></div>
+      <div class="hc-bar heat-studies"><label>策略研究 <select id="heatBatch"><option value="one">封板与人气 · 四套冻结规则</option><option value="two">低位补涨 · 验证段择优</option><option value="three">回踩承接 · 次日限价</option></select></label></div>
+      <p id="heatFinding" class="cycle-finding" aria-live="polite">正在读取研究报告…</p>
+      <div class="ix-toolbar cycle-date"><label for="heatDate">信号日期</label><input type="date" id="heatDate"><div class="ix-date-controls"><button id="heatPrev" type="button">上一交易日</button><button id="heatNext" type="button">下一交易日</button><button id="heatRecent" type="button">最近有信号日</button><button id="heatLatest" type="button">最新收盘</button></div></div>
+      <div id="heatStatus" class="ix-status" role="status"></div><button id="heatRetry" class="method-btn" hidden>重新读取</button>
+      <div id="heatMarket" class="cycle-market"></div><div id="heatNode"></div>
+      <div class="cycle-candidates-head"><h3>当日模拟入选</h3><label>策略<select id="heatFilter"></select></label><label>研究筛选<select id="heatQualified"><option value="all">全部模拟信号</option><option value="qualified">只看留出达标</option></select></label></div><p id="heatDecision" class="ix-context"></p><div id="heatPicks"></div>
+    </section>
+    <section class="card cycle-section" id="heatChartPane" aria-labelledby="hcTitle"></section>
+    <section class="card cycle-section"><details id="heatAcross"><summary>跨研究筛选 · 三项指标对比</summary>
+      <div class="cycle-filters"><label>按指标排序<select id="heatSort"><option value="netReturn">扣费组合收益</option><option value="winRate">出手胜率</option><option value="payoff">盈亏比</option><option value="maxDrawdown">最大回撤从小到大</option></select></label>
+      <label>样本范围<select id="heatMinimum"><option value="enough">至少 30 笔平仓与 10 个已结日</option><option value="complete">足量且留出行情完整</option><option value="all">全部策略及对照</option></select></label></div>
+      <div id="heatAcrossRows" aria-live="polite"></div></details></section>
+    <section class="card cycle-section" id="heatResults"><div class="cycle-heading"><h2>分段回测对比</h2><label>检验区间 <select id="heatPeriod"></select></label></div>
+      <p class="ix-note" id="heatMethod"></p><p id="heatSelection" class="cycle-diagnostics"></p><div id="heatTables"></div><details class="ix-stages"><summary>冻结规则、模拟成交与行情来源</summary><div id="heatRules"></div></details>
+      <div class="iex-downloads"><a href="api/index-strategy/heat-trades.csv" download>下载逐笔模拟记录</a><a href="api/index-strategy/heat-equity.csv" download>下载分段每日净值</a></div>
+    </section>
+    <section class="card cycle-section"><details id="heatPopularity"><summary>同花顺人气榜 · 最近采集</summary><div id="heatRanking"></div></details></section>
+  </section>
   <section id="cycleView" hidden aria-label="情绪周期与补涨龙研究">
     <p id="cycleLoading" class="ix-status" role="status">正在读取情绪周期研究…</p><button type="button" id="cycleRetry" class="method-btn" hidden>重新读取研究报告</button>
     <div id="cycleContent" hidden>
@@ -124,74 +145,13 @@
   </div>
   </div>
 </section>
-<section id="universeReport" class="all-stack" aria-label="全A独立回测">
-  <p class="ix-archive-scope">本页冻结回测沿用各报告所列的原始股票池。<a href="#index-strategy">查看沪深主板指数策略与出手表现</a></p>
-  <section id="payoff" class="card study-report" aria-labelledby="payoffTitle">
-    <div class="card-head"><div><h2 id="payoffTitle">盈亏比与组合收益</h2><p>每笔盈利交易平均赚多少，除以每笔亏损交易平均亏多少。两者均按已平仓股票的扣费收益率计算。</p></div></div>
-    <p class="study-finding" id="payoffFinding" role="status">正在读取冻结策略的分段结果…</p>
-    <p class="caption payoff-recheck-note" id="payoffRecheckNote" hidden></p>
-    <div id="payoffResults" hidden>
-      <div id="payoffPeriods" class="study-tabs" role="group" aria-label="盈亏比检验区间"></div>
-      <p id="payoffScope" class="caption"></p>
-      <div id="payoffTable" class="table-wrap study-comparison"></div>
-      <details class="replay-details study-details"><summary>选股规则与逐日模拟</summary>
-        <div class="study-inputs"><label>检验区间<select id="payoffAuditPeriod"></select></label><label>策略<select id="payoffAuditRule"></select></label><label>交易日期<select id="payoffAuditDay"></select></label></div>
-        <p id="payoffRule"></p><p id="payoffDay"></p><div id="payoffCurve"></div>
-      </details>
-      <details class="replay-details study-details"><summary>模拟口径、行情来源与逐笔成交</summary>
-        <div id="payoffMethod" class="caption"></div><p class="study-links"><a href="api/all/payoff-source.json" target="_blank" rel="noopener">核对逐日行情覆盖</a><a href="api/all/payoff-trades.csv" download="盈亏比分段逐笔成交.csv">下载逐笔成交 CSV</a><a href="api/all/payoff-study.json" download="盈亏比分段报告.json">下载检验报告</a><a href="api/all/payoff-lock.json" download="盈亏比冻结规则.json">下载冻结规则</a></p>
-      </details>
-    </div>
-    <details class="replay-details study-details" id="payoffRecheck"><summary>新策略在此前研究区间的复核</summary>
-      <label class="payoff-picker">复核区间<select id="payoffRecheckPeriod"></select></label>
-      <p class="caption" id="payoffRecheckScope" role="status"></p><div class="table-wrap study-comparison" id="payoffRecheckTable"></div>
-      <p class="study-links"><a href="api/all/payoff-recheck.json" download="已见行情复核.json">下载复核报告</a><a href="api/all/payoff-recheck-trades.csv" download="已见行情复核新策略逐笔成交.csv">下载新策略逐笔成交</a></p>
-    </details>
-    <details class="replay-details study-details" id="payoffBaselines"><summary>查看此前策略的实际盈亏比</summary>
-      <div class="study-inputs"><label>此前研究<select id="payoffOldStudy"></select></label><label>区间<select id="payoffOldPeriod"></select></label></div>
-      <p id="payoffOldExample" class="caption" role="status"></p><div class="table-wrap study-comparison" id="payoffOldTable"></div>
-    </details>
+<section id="universeReport" class="all-stack" aria-label="近五年策略复测">
+  <section class="card cycle-section"><div class="card-head"><div><h2>滚动五年 · 全市场冻结策略复测</h2><p id="winSummary" role="status">正在读取近五年报告…</p></div></div>
+  <div class="cycle-filters"><label>研究系列<select id="winGroup"></select></label><label>复测区间<select id="winPeriod"></select></label></div>
+  <p id="winVerdict" class="iex-verdict"></p><p id="winCoverage" class="caption"></p><div id="winRows"></div>
+  <details class="ix-stages"><summary>规则、费用与行情来源</summary><div id="winMethod"></div></details><div class="iex-downloads" id="winLinks"></div>
   </section>
-  <section id="weak-study" class="card study-report" aria-labelledby="weakStudyTitle">
-    <div class="card-head"><div><h2 id="weakStudyTitle">弱市选股 · 逐段检验</h2><p>每段都要有弱市信号，日期命中率严格超过 60%，且该段组合扣费收益为正。</p></div></div>
-    <p class="study-finding" id="weakStudyFinding" role="status">正在读取弱市策略检验结果…</p>
-    <div id="weakStudyContent" hidden></div>
-  </section>
-  <section id="tape-study" class="card study-report" aria-labelledby="tapeStudyTitle">
-    <div class="card-head"><div><h2 id="tapeStudyTitle">跟随盘面 · 样本外策略对比</h2><p>收盘选股，次日模拟入选。达标条件为日期命中率超过 60%，且组合扣费收益为正。</p></div></div>
-    <p id="tapeStudyFinding" class="study-finding" role="status">正在读取留出行情实测…</p>
-    <div id="tapeStudyContent" hidden></div>
-  </section>
-  <template id="studyControls">
-    <div data-part="Periods" class="study-tabs" role="group"></div>
-    <p data-part="Scope" class="caption"></p>
-    <div class="table-wrap study-comparison" data-part="Comparison"></div>
-    <p data-part="DateMetric" class="caption"></p>
-    <details class="replay-details study-details" data-part="Audit"><summary>核对逐日结果与选股规则</summary>
-      <div class="study-inputs"><label>检验区间<select data-part="AuditPeriod"></select></label><label>盘面策略<select data-part="AuditStrategy"></select></label><label><span data-part="AuditDayLabel">信号日期</span><select data-part="AuditDay"></select></label></div>
-      <p data-part="Rule"></p><p data-part="Day"></p><p data-part="Samples" class="caption"></p>
-      <div class="table-wrap" data-part="Years"></div>
-    </details>
-    <details class="replay-details study-details"><summary>行情来源、交易费用与原始记录</summary>
-      <p data-part="Method" class="caption"></p><p data-part="Fees" class="caption"></p><p data-part="Limits" class="caption"></p><div data-part="Sources" class="caption"></div>
-      <p data-part="Downloads" class="study-links"></p>
-    </details>
-  </template>
-  <section class="card" id="budgetPanel" hidden><div class="card-head"><div><h2>小资金整手模拟</h2><p>沿用月末月初低价趋势信号，每个名额目标至少 5,000 元。</p></div></div><div id="budgetResults" class="table-wrap"></div><p id="budgetNote" class="caption"></p><details class="replay-details"><summary>逐年表现、资金分配与逐笔明细</summary><p class="caption">每天收盘保存所有命中股票。前一日净值的 10% 用作新仓预算，先确定可负担的名额，再按日期与代码的固定哈希顺序分配；开盘受限或资金不足的名额留作现金。原始成交量、盘口排队及个别股票冲击成本无法由日线还原。</p><h3>10 万元固定名额逐年表现</h3><div id="budgetYears" class="table-wrap"></div><h3>同本金按全部信号均分</h3><div id="budgetEqual" class="table-wrap"></div><p id="budgetLinks" class="caption"></p></details></section>
-  <section id="riskResearch" class="card" aria-labelledby="riskResearchTitle">
-    <div class="card-head"><div><h2 id="riskResearchTitle">第二轮策略 · 五年独立验证</h2><p id="riskResearchPeriod" role="status">正在读取实测报告…</p></div></div>
-    <div id="riskResearchBody"></div>
-  </section>
-  <section class="card" id="lotsPanel" hidden><div class="card-head"><div><h2>整手与最低佣金对结果的影响</h2><p id="lotsRange"></p></div></div><div id="lotsResults" class="table-wrap"></div><p class="caption" id="lotsNote"></p></section>
-  <section class="card" id="modernPanel" hidden><div class="card-head"><div><h2>近四年全市场复核</h2><p id="modernRange"></p></div></div><div id="modernResults" class="table-wrap"></div><p id="modernNote" class="caption"></p><details class="replay-details"><summary>获选策略分年表现与原始报告</summary><div class="table-wrap" id="modernYears"></div><a href="api/all/modern-report.json" download="近四年扩池复测.json">下载四年复测报告</a></details></section>
-  <section class="card"><div class="card-head"><div><h2>第一轮 · 开发期选定的主策略</h2><p id="primaryNote" role="status">正在读取实测报告…</p></div><button id="allMethod" class="pill">验证方法</button></div><div id="primaryStats" class="all-metrics"></div><p id="primaryConclusion" class="caption"></p><p id="firstRobustness" class="caption"></p></section>
-  <section class="card"><div class="card-head"><div><h2>同市场策略对比</h2><p id="allRange"></p></div><div class="switch" role="group" aria-label="比较区间"><button id="holdTab" class="on">独立验收</button><button id="devTab">开发期</button></div></div><div class="table-wrap"><table><thead><tr><th>策略 / 退出规则</th><th>扣费后胜率</th><th>组合净收益</th><th>最大回撤</th><th>盈利 / 已结束</th><th>平均仓位</th><th>联合门槛</th></tr></thead><tbody id="allResults"></tbody></table></div><p id="allGuard" class="caption"></p></section>
-  <section class="card"><div class="card-head"><div><h2>第一轮净值与回撤</h2><p id="allCurveSub"></p></div><div class="switch"><button id="equityTab" class="on">净值</button><button id="riskTab">回撤</button></div></div><div id="allLegend" class="legend"></div><div id="allPlot" class="plot"></div></section>
-  <section class="card" id="longPanel" hidden><div class="card-head"><div><h2>五年连续复测</h2><p id="longRange"></p></div></div><div id="longResults" class="table-wrap"></div><p id="longNote" class="caption"></p><details class="replay-details"><summary>逐年查看主策略的胜率、收益与回撤</summary><div id="longYears" class="table-wrap"></div></details></section>
-  <section class="card" id="repeatPanel" hidden><div class="card-head"><div><h2>2017–2018 区间复核</h2><p id="repeatRange"></p></div></div><div id="repeatResults" class="table-wrap"></div><p id="repeatNote" class="caption"></p></section>
-  <details class="card replay-details"><summary>逐策略盈亏与成交核对</summary><div id="auditAll" class="table-wrap"></div><p class="caption"><a href="api/all/trades.csv" download="全A股独立验收_主策略已平仓明细.csv">下载 2021 年原主策略成交（CSV）</a> · <a href="api/all/holdout-tail-trades.csv" download>下载 2021 年超跌翻红成交（CSV）</a> · <a href="api/all/long-tail-trades.csv" download>下载五年超跌翻红成交（CSV）</a></p></details>
-  <details class="card replay-details"><summary>查看开发期尝试的全部规则</summary><p class="caption">同一入场规则的退出方式在开发期比较。独立验收只复测已锁定的规则。</p><div id="trialsAll" class="table-wrap"></div></details>
-  <section class="card"><div class="card-head"><div><h2>行情覆盖</h2><p id="coverageAll"></p></div><button id="toLiveAll" class="pill">查看每日信号</button></div><p id="dataQualityAll" class="caption"></p><p class="caption"><a href="api/all/crosscheck.json" target="_blank" rel="noopener">核对三个交易所的原始日线抽样</a> · <a href="api/all/report.json" download="全A策略实测.json">下载含规则和数据摘要的完整报告</a></p></section>
+  <section class="card"><h2>主板选股与模拟入选</h2><div class="iex-downloads"><a href="#index-strategy">指数、超短情绪与题材策略</a><a href="#daily">查看主板逐日归档</a><a href="#largecap">原 100 股规则复测</a></div></section>
 </section>
 <section id="intradayPanel" hidden aria-label="最新盘口选股">
   <div class="study-entry"><a href="#payoff">查看盈亏比与组合收益</a><a href="#weak-study">查看弱市策略逐段检验</a><a href="#tape-study">查看此前盘面策略检验</a></div>
@@ -228,10 +188,10 @@
   <p class="caption" id="studyDailyNote" role="status"></p><div class="table-wrap" id="studyDailyRows"></div>
 </details>
 <section id="allDailyMount" hidden aria-label="主板每日选股"></section>
-<div id="archiveMenu" class="archive-menu" hidden><a href="#largecap">100 只股票四年回测</a><a href="#largecapdaily">100 只股票每日名单</a><a href="#archive">早期放量实验</a><a href="#portfolio">早期模拟持仓</a></div>
+<div id="archiveMenu" class="archive-menu" hidden><a href="#largecap">100 只股票区间回测</a><a href="#largecapdaily">100 只股票每日名单</a><a href="#archive">早期放量实验</a><a href="#portfolio">早期模拟持仓</a></div>
 <section id="comparison" aria-label="独立区间策略比较">
   <section class="card compare-card">
-    <div class="card-head"><div><h2>四年独立回测</h2><p id="testDates">正在读取独立验证行情…</p></div><button id="protocol" class="pill">验证口径</button></div>
+    <div class="card-head"><div><h2>固定 100 股 · 窗口内复测</h2><p id="testDates">正在读取窗口内行情…</p></div><button id="protocol" class="pill">复测口径</button></div>
     <div class="table-wrap"><table class="compare-table"><thead><tr><th>选股策略</th><th>扣费后胜率</th><th>组合收益</th><th>最大回撤</th><th>盈利 / 已结束</th><th>有信号日</th><th>模拟建仓</th></tr></thead><tbody id="comparisons"></tbody></table></div>
     <p id="compareNote" class="caption"></p>
   </section>
@@ -249,5 +209,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="all-compare.js"></script><script src="risk-view.js"></script><script src="tape-study-view.js"></script><script src="payoff-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script>
+<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="heat-study.js"></script>
 </body></html>

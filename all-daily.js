@@ -280,7 +280,8 @@ window.AllMarketDaily = (() => {
       const fragment=document.createDocumentFragment();
       for (const r of subset.slice(from,to)) {
         const row=el('tr'), stock=el('td',null,'stock');
-        stock.append(el('span',r.name || '—'),el('small',String(r.code))); row.append(stock);
+        stock.append(el('span',r.name || '—'),el('small',String(r.code)));
+        stock.append(researchCandles.button(r.code,r.name||r.code,chosenDate,!market,r.buyDate,r.sellDate)); row.append(stock);
         const state=el('td',!market && r.status==='unavailable'?'待核验':stateNames[r.status] || '状态待核对');
         if (r.reason) {state.append(el('small',r.reason,'tape-reason'));}
         row.append(el('td',exchange(String(r.code))),el('td',number(r.close,2)),el('td',pct(r.change,true),colorClass(r.change)),
@@ -350,6 +351,7 @@ window.AllMarketDaily = (() => {
         else ui.progress.textContent=st.state==='error'?'最新收盘扫描失败，已保存日期仍可查。'+(st.error||''):'';
         if (sessions.status!=='fulfilled') throw sessions.reason;
         calendar=sessions.value;
+        if(calendar?.dates?.length){ui.date.min=calendar.dates[0];ui.date.max=calendar.dates.at(-1);}
         if (!Array.isArray(calendar.dates) || !calendar.dates.length) {message('目前暂无可查交易日。');return;}
         const days=calendar.dates;
         ui.range.textContent=days[0]+' 至 '+calendar.latest+' · '+number(days.length)+' 个可查交易日';

@@ -24,7 +24,7 @@ showLanAccess();
 function modal(title,body){$('dlgTitle').textContent=title;$('dlgBody').innerHTML=body;if(!$('dialog').open)$('dialog').showModal();}
 function view(name){
   selectedView=['overview','daily','index-strategy','largecap','largecapdaily','archive','signals','portfolio'].includes(name)?name:'overview';
-  const names={'index-strategy':['指数与超短选股','跟随沪深 300 的收盘走势，结合沪深主板的短线情绪和连板梯队筛选股票。'],overview:['全 A 策略对比','按策略和区间比较实测盈亏比、日期命中率、扣费收益和最大回撤。'],daily:['主板每日选股','按所选交易日的收盘盘面，筛选沪深主板股票并核对模拟结果。'],largecap:['历史研究','100 只固定股票的四年独立回测。'],largecapdaily:['历史研究','100 只固定股票的每日名单。'],archive:['历史实验','原放量近高策略的历史回看，可调整参数或导入日线。'],signals:['信号选股','按信号日查看候选股票与入选因子。'],portfolio:['模拟组合','旧版放量近高实验的模拟明细。']};
+  const names={'index-strategy':['指数与超短选股','跟随沪深 300 的收盘走势，结合沪深主板的短线情绪和连板梯队筛选股票。'],overview:['全 A 策略对比','按策略和区间比较实测盈亏比、日期命中率、扣费收益和最大回撤。'],daily:['主板每日选股','按所选交易日的收盘盘面，筛选沪深主板股票并核对模拟结果。'],largecap:['历史研究','近五年窗口内，复测固定 100 只股票的原规则。'],largecapdaily:['历史研究','查看固定 100 只股票的窗口内收盘名单。'],archive:['历史实验','原放量近高策略的历史回看，可调整参数或导入日线。'],signals:['信号选股','按信号日查看候选股票与入选因子。'],portfolio:['模拟组合','旧版放量近高实验的模拟明细。']};
   [$('title').textContent,$('subtitle').textContent]=names[selectedView];
   const legacy=['archive','signals','portfolio'].includes(selectedView);
   $('universeReport').hidden=selectedView!=='overview';$('allDailyMount').hidden=selectedView!=='daily';

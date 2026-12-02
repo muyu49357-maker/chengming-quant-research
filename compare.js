@@ -116,7 +116,7 @@
   function explain(){
     if(!fixedMarket)return;
     const d=fixedMarket;
-    modal('回测口径与数据来源','<p><b>验证期</b>　2022–2025 年行情与前两轮使用的 2026 年行情没有重叠。三条规则在计算成绩前固定，2021 年日线只用于预热。这是历史留出检验，股票池偏重大盘股。</p><p><b>股票池</b>　采用博时沪深 300 ETF 于 2021-08-31 公开的中期报告第 7.3 节，固定持仓市值前 100 只。<a href="https://www.sse.com.cn/disclosure/fund/announcement/c/new/2021-08-31/515130_20210831_1_S2URykz9.pdf" target="_blank" rel="noopener">原始持仓披露</a></p><p><b>每日入选</b>　次日开盘模拟建仓，单日新仓最多占信号日收盘净值的 10%，受可用现金约束，在当天所有信号间均分。同股连续命中按不同批次记录。</p><p><b>收益与风险</b>　持有 10 个交易日，按收盘退出，无法卖出则顺延。双边合计成本 0.31%，未模拟整手、最低佣金与市场冲击。未平仓按最后可得收盘价估值。最大回撤按组合每日净值计算。海通证券吸收合并按换股比例结算。</p>'+validationReport.strategies.map(s=>'<p><b>'+escapeHtml(s.name)+'</b>　'+escapeHtml(s.rule)+'</p>').join('')+'<p>行情来源：'+escapeHtml(d.meta.source||'新浪财经')+'。基准为沪深 300 价格指数。上市期间共有 '+escapeHtml(d.meta.suspendedOrMissingStockDays)+' 个股日停牌或缺行情。缺行情沿用上一可得估值。</p>');
+    modal('回测口径与数据来源','<p><b>验证期</b>　'+escapeHtml(d.start)+' 至 '+escapeHtml(d.end)+'，每个账户从区间首日空仓起算，区间前行情仅用于指标预热。这是原三条冻结规则的历史复测，股票池偏重大盘股。</p><p><b>股票池</b>　采用博时沪深 300 ETF 于 2021-08-31 公开的中期报告第 7.3 节，固定持仓市值前 100 只。<a href="https://www.sse.com.cn/disclosure/fund/announcement/c/new/2021-08-31/515130_20210831_1_S2URykz9.pdf" target="_blank" rel="noopener">原始持仓披露</a></p><p><b>每日入选</b>　次日开盘模拟建仓，单日新仓最多占信号日收盘净值的 10%，受可用现金约束，在当天所有信号间均分。同股连续命中按不同批次记录。</p><p><b>收益与风险</b>　持有 10 个交易日，按收盘退出，无法卖出则顺延。双边合计成本 0.31%，未模拟整手、最低佣金与市场冲击。未平仓按最后可得收盘价估值。最大回撤按组合每日净值计算。海通证券吸收合并按换股比例结算。</p>'+validationReport.strategies.map(s=>'<p><b>'+escapeHtml(s.name)+'</b>　'+escapeHtml(s.rule)+'</p>').join('')+'<p>行情来源：'+escapeHtml(d.meta.source||'新浪财经')+'。基准为沪深 300 价格指数。上市期间共有 '+escapeHtml(d.meta.suspendedOrMissingStockDays)+' 个股日停牌或缺行情。缺行情沿用上一可得估值。</p>');
   }
   async function check(force=false){
     if(checking)return;

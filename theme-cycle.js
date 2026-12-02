@@ -25,10 +25,10 @@
   }
   function showReport() {
     const last = holdout();
-    const results = Object.values(last.stats);
-    const winners = report.strategies.filter(s=>last.stats[s.id]?.pass);
+    const results = Object.values(last?.stats || {});
+    const winners = report.strategies.filter(s=>last?.stats[s.id]?.pass);
     const limited = results.filter(h=>h.sampleFlag).length;
-    el('cycleFinding').innerHTML = '<strong>最后 '+count(last.sessions)+' 个交易日留出检验</strong>　'+
+    el('cycleFinding').innerHTML = !last ? '最近五年内已无这项冻结研究的历史留出日。' : '<strong>最后 '+count(last.sessions)+' 个交易日留出检验</strong>　'+
       winners.length+' / '+results.length+' 种策略同时达到出手胜率 &gt;60%、盈亏比 ≥1.50 倍、扣费收益为正。'+
       (winners.length ? '达标策略为'+winners.map(s=>esc(s.name)).join('、')+'。' : '')+
       (limited ? '留出段有 '+limited+' 种策略已平仓不足 30 笔。' : '');
@@ -74,7 +74,7 @@
   }
   function drawResults() {
     const target = el('cyclePeriod').value, rule = el('cycleStrategy').value, last = holdout();
-    const order = [last,...report.periods.filter(p=>p!==last)];
+    const order = last ? [last,...report.periods.filter(p=>p!==last)] : [];
     if (report.forward) order.push({...report.forward,id:'forward',label:'冻结后独立模拟',sessions:report.forward.days});
     el('cycleRows').innerHTML = order.filter(p=>!target || target===p.id).map(p=>{
       const forward=p.id==='forward';
@@ -131,7 +131,7 @@
       '<p class="cycle-seals">首次封板 '+sealClock(c.first)+' · 最后封板 '+sealClock(c.last)+' · 开板 '+
         (Number.isInteger(c.openCount)?count(c.openCount)+' 次':'—')+'</p>'+
       '<p>当日题材炸板率 '+poolBreakText(c.themeBreak,'缺少完整分母')+'。昨日同题材涨停股的今日炸板率 '+poolBreakText(c.priorThemeBreak,'—')+'。</p>'+
-      '<p>入选依据　'+esc(c.reason || '待核')+'</p></article>';
+      '<p>入选依据　'+esc(c.reason || '待核')+'</p>'+researchCandles.markup(c.code,c.name,day.date)+'</article>';
   }
   function drawCandidates() {
     if (!day) return;
@@ -193,7 +193,7 @@
         if (!reportRequest) reportRequest=read('/api/index-strategy/theme-cycle.json').finally(()=>{reportRequest=null;});
         const next=await reportRequest;
         if (token!==generation || !visible()) return;
-        if (!next.dates?.length || !next.periods?.length || !next.strategies?.length) throw Error('报告缺少交易日或检验区间');
+        if (!next.dates?.length || !Array.isArray(next.periods) || !next.strategies?.length) throw Error('报告缺少交易日或检验区间');
         report=next;showReport();
       } catch(error) {
         if (token!==generation || !visible()) return;

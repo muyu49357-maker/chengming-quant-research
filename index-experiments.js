@@ -8,7 +8,7 @@
     ? (signed && x > 0 ? '+' : '') + fmt(x, 2) + '%' : '—';
   const ratio = x => Number.isFinite(x) ? fmt(x, 2) + ' 倍' : '—';
   const safe = escapeHtml;
-  const phases = new Set(['cycle', 'results', 'signals', 'legacy']);
+  const phases = new Set(['heat', 'cycle', 'results', 'signals', 'legacy']);
   let data, reportTask, tab, signal, dateValue, ticket = 0, legacyCalendar, focusThemes = false;
 
   function selectOptions(node, pairs) {
@@ -20,7 +20,7 @@
     return r.json();
   }
   function showNav(key, write) {
-    if (!phases.has(key)) key = 'cycle';
+    if (!phases.has(key)) key = 'heat';
     tab = key;
     ticket++;
     for (const b of root.querySelectorAll('[data-ix-tab]')) {
@@ -31,7 +31,8 @@
     el('iexSignals').hidden = tab !== 'signals' || !data;
     el('iexLegacy').hidden = tab !== 'legacy';
     el('cycleView').hidden = tab !== 'cycle';
-    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || Boolean(data);
+    el('heatView').hidden = tab !== 'heat';
+    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || Boolean(data);
     el('iexRetry').hidden = true;
     if (write) {
       const u = new URL(location.href);
@@ -40,10 +41,10 @@
       history.replaceState(history.state, '', u);
     }
     if (tab !== 'legacy') focusThemes = false;
-    if (tab === 'cycle') {
+    if (tab === 'heat' || tab === 'cycle') {
       el('asofLabel').textContent = '收盘日期';
       el('asof').textContent = '读取中';
-      dispatchEvent(new Event('cycle-enter'));
+      dispatchEvent(new Event(tab+'-enter'));
     } else if (tab === 'legacy') {
       el('asofLabel').textContent = '信号日期';
       dispatchEvent(new Event('ix-workspace-changed'));
@@ -58,7 +59,7 @@
     if (root.hidden) { ticket++; return; }
     const q = new URL(location.href).searchParams;
     focusThemes = q.get('panel') === 'themes';
-    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : 'cycle'), false);
+    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : q.has('cycleDate') ? 'cycle' : 'heat'), false);
   }
   function passCount(strategy) {
     return data.periods.filter(p => p.stats[strategy.id]?.pass === true).length;
@@ -227,12 +228,12 @@
     el('iexSignalCount').textContent = dateValue + ' 收盘触发 ' + signal.candidates.length + ' 笔信号。当前筛选显示 ' + rows.length +
       ' 笔、' + new Set(rows.map(r=>r.code)).size + ' 只股票。' +
       (active.length ? '当日环境允许 ' + active.join('、') + '。' : '各策略的当日环境条件均未满足。');
-    const body = rows.map(r=>'<tr><th scope="row">'+safe(r.name)+'<small>'+safe(r.code)+'</small></th><td>'+
+    const body = rows.map(r=>'<tr><th scope="row">'+safe(r.name)+'<small>'+safe(r.code)+'</small>'+researchCandles.markup(r.code,r.name,dateValue)+'</th><td>'+
       safe(names[r.strategy])+'<small>策略内第 '+fmt(r.rank)+' 名</small></td><td>'+pct(r.change,true)+'</td><td>'+
       (r.streak ? fmt(r.streak)+' 板' : '未封板')+'</td><td>'+fmt(r.volumeRatio,2)+'</td></tr>').join('');
     const cards = rows.map(r=>'<article class="iex-signal"><div class="iex-card-head"><b>'+safe(r.name)+' · '+safe(r.code)+
       '</b><span>'+pct(r.change,true)+'</span></div><p>'+safe(names[r.strategy])+' · 第 '+fmt(r.rank)+' 名 · '+
-      (r.streak ? fmt(r.streak)+' 板' : '未封板')+' · 量比 '+fmt(r.volumeRatio,2)+'</p></article>').join('');
+      (r.streak ? fmt(r.streak)+' 板' : '未封板')+' · 量比 '+fmt(r.volumeRatio,2)+'</p>'+researchCandles.markup(r.code,r.name,dateValue)+'</article>').join('');
     el('iexDayRows').innerHTML = rows.length ? '<div class="iex-mobile-results">'+cards+'</div><div class="table-wrap iex-desktop-results"><table>'+
       '<thead><tr><th>股票 / 代码</th><th>入选策略 / 排名</th><th>收盘涨跌</th><th>连板层级</th><th>量比</th></tr></thead><tbody>'+
       body+'</tbody></table></div>' : '<p class="iex-empty">'+(signal.candidates.length ? '当前筛选条件没有匹配股票。' : '本日没有模拟入选股票。')+'</p>';
