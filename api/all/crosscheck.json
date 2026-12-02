@@ -1,0 +1,552 @@
+{
+  "archive": "https://huggingface.co/datasets/feilongfl/stock_tushare_daily/tree/25f9f4c0ec9413488f772a21e1720ec73aadc21c",
+  "checkedAt": "2026-12-02T13:32:46.499332+00:00",
+  "checks": [
+    {
+      "code": "600426.SH",
+      "date": "2020-08-03",
+      "archiveSha256": "658ab5076a114a51ee575667e76d12fabbc440566a953806cbca7801ba78ef5e",
+      "barColumns": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "archiveOHLC": [
+        "23.68",
+        "23.85",
+        "22.78",
+        "23.42"
+      ],
+      "sinaOHLC": [
+        "23.68",
+        "23.85",
+        "22.78",
+        "23.42"
+      ],
+      "ohlcMatch": true,
+      "archiveVolumeShares": 18738250.0,
+      "sinaVolumeShares": 18738250,
+      "secondSource": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh600426&scale=240&ma=no&datalen=1900"
+    },
+    {
+      "code": "000001.SZ",
+      "date": "2020-10-19",
+      "archiveSha256": "7ed063ebce2596ec658c24efdd2710ccb0947f571816788b4021106e45a72d4e",
+      "barColumns": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "archiveOHLC": [
+        "17.30",
+        "18.10",
+        "17.30",
+        "17.48"
+      ],
+      "sinaOHLC": [
+        "17.30",
+        "18.10",
+        "17.30",
+        "17.48"
+      ],
+      "ohlcMatch": true,
+      "archiveVolumeShares": 201610552.0,
+      "sinaVolumeShares": 201610552,
+      "secondSource": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz000001&scale=240&ma=no&datalen=1900"
+    },
+    {
+      "code": "833454.BJ",
+      "date": "2021-12-31",
+      "archiveSha256": "13b19801d959329bccdb28bb02a8a9431aab68c3252d2226adc1d18f95f0d450",
+      "barColumns": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "archiveOHLC": [
+        "13.24",
+        "14.00",
+        "13.24",
+        "13.64"
+      ],
+      "sinaOHLC": [
+        "13.24",
+        "14.00",
+        "13.24",
+        "13.64"
+      ],
+      "ohlcMatch": true,
+      "archiveVolumeShares": 2280964.0,
+      "sinaVolumeShares": 2381728,
+      "secondSource": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj833454&scale=240&ma=no&datalen=1900"
+    }
+  ],
+  "priceFilterAudit": {
+    "years": {
+      "2017": {
+        "sampleDates": [
+          "2017-08-10",
+          "2017-10-10",
+          "2017-02-27",
+          "2017-03-16",
+          "2017-10-30",
+          "2017-11-20",
+          "2017-02-07"
+        ],
+        "reviewedBars": 743239,
+        "verificationRows": 21400,
+        "maxRawError": 1.1688799389730775e-05,
+        "maxRetErrorPct": 3.0200319911521945e-06,
+        "boundary": 562,
+        "mis": {
+          "10.0": 138
+        },
+        "mismatch": [
+          [
+            "2017-10-19",
+            "000043",
+            10.000000394,
+            10.0
+          ],
+          [
+            "2017-04-20",
+            "000090",
+            10.000000211,
+            10.0
+          ],
+          [
+            "2017-01-13",
+            "000404",
+            10.000000397,
+            10.0
+          ],
+          [
+            "2017-02-14",
+            "000404",
+            10.000000397,
+            10.0
+          ],
+          [
+            "2017-02-16",
+            "000404",
+            10.000000397,
+            10.0
+          ],
+          [
+            "2017-08-21",
+            "000426",
+            10.000000499,
+            10.0
+          ]
+        ],
+        "examples": [
+          [
+            "2017-08-10",
+            "000021",
+            8.25,
+            8.250000321,
+            -0.960384
+          ],
+          [
+            "2017-02-07",
+            "000683",
+            3.12,
+            3.120000073,
+            -0.952381
+          ],
+          [
+            "2017-10-10",
+            "000815",
+            15.81,
+            15.81,
+            -1.679104
+          ],
+          [
+            "2017-11-20",
+            "002134",
+            8.68,
+            8.68,
+            -4.19426
+          ],
+          [
+            "2017-03-16",
+            "002357",
+            13.78,
+            13.779999692,
+            1.100514
+          ]
+        ]
+      },
+      "2021": {
+        "sampleDates": [
+          "2021-03-24",
+          "2021-01-20",
+          "2021-07-15",
+          "2021-09-16",
+          "2021-10-22",
+          "2021-08-27",
+          "2021-02-09"
+        ],
+        "reviewedBars": 1061363,
+        "verificationRows": 30296,
+        "maxRawError": 3.921061556866334e-05,
+        "maxRetErrorPct": 4.796774799586956e-06,
+        "boundary": 899,
+        "mis": {
+          "10.0": 162
+        },
+        "mismatch": [
+          [
+            "2021-06-03",
+            "000009",
+            10.000000166,
+            10.0
+          ],
+          [
+            "2021-02-05",
+            "000011",
+            10.000000373,
+            10.0
+          ],
+          [
+            "2021-05-24",
+            "000650",
+            10.000000194,
+            10.0
+          ],
+          [
+            "2021-12-10",
+            "000756",
+            10.000000192,
+            10.0
+          ],
+          [
+            "2021-11-03",
+            "000780",
+            10.000000284,
+            10.0
+          ],
+          [
+            "2021-03-24",
+            "000828",
+            10.000000279,
+            10.0
+          ]
+        ],
+        "examples": [
+          [
+            "2021-09-16",
+            "000488",
+            8.31,
+            8.309999689,
+            0.362319
+          ],
+          [
+            "2021-10-22",
+            "002043",
+            9.56,
+            9.559999941,
+            2.136752
+          ],
+          [
+            "2021-03-24",
+            "002228",
+            4.03,
+            4.029999954,
+            0.75
+          ],
+          [
+            "2021-02-09",
+            "002315",
+            18.82,
+            18.820000292,
+            2.785363
+          ],
+          [
+            "2021-01-20",
+            "002422",
+            18.27,
+            18.270000551,
+            0.49505
+          ]
+        ]
+      }
+    },
+    "priceScale": "收盘复权价×0.01÷复权价格最小单位，还原至人民币分；固定随机种子20172021。",
+    "today": [
+      {
+        "code": "sh600744",
+        "close": 5.21,
+        "rawCloseSina": 5.21,
+        "closeTencent": 5.21,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sh601018",
+        "close": 3.6,
+        "rawCloseSina": 3.6,
+        "closeTencent": 3.6,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": -0.002657
+        }
+      },
+      {
+        "code": "sh600469",
+        "close": 3.95,
+        "rawCloseSina": 3.95,
+        "closeTencent": 3.95,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sh603823",
+        "close": 30.11,
+        "rawCloseSina": 30.11,
+        "closeTencent": 30.11,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sh600741",
+        "close": 15.22,
+        "rawCloseSina": 15.22,
+        "closeTencent": 15.22,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sz301237",
+        "close": 26.73,
+        "rawCloseSina": 26.73,
+        "closeTencent": 26.73,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sz000988",
+        "close": 79.11,
+        "rawCloseSina": 79.11,
+        "closeTencent": 79.11,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sz300806",
+        "close": 45.5,
+        "rawCloseSina": 45.5,
+        "closeTencent": 45.5,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sz000906",
+        "close": 4.86,
+        "rawCloseSina": 4.86,
+        "closeTencent": 4.86,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "sz000930",
+        "close": 4.55,
+        "rawCloseSina": 4.55,
+        "closeTencent": 4.55,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "bj920211",
+        "close": 79.03,
+        "rawCloseSina": 79.03,
+        "closeTencent": 79.03,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      },
+      {
+        "code": "bj920753",
+        "close": 14.23,
+        "rawCloseSina": 14.23,
+        "closeTencent": 14.23,
+        "tencentDate": "20261202",
+        "returnDiffPct": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0,
+          "20": 0.0,
+          "60": 0.0
+        }
+      }
+    ],
+    "maxCurrentReturnDiffPoints": {
+      "1": 0.0,
+      "3": 0.0,
+      "5": 0.0,
+      "20": 0.0,
+      "60": 0.002657
+    },
+    "current": {
+      "date": "2026-12-02",
+      "primary": "本地前复权日线，沪深腾讯、北交所新浪原始价×复权因子。",
+      "independent": "同日新浪原始收盘、腾讯行情快照均核对原始收盘。沪深五种期限与新浪复权因子复算独立比对，北交所两个历史序列同源。",
+      "sinaQuote": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData",
+      "tencentQuote": "https://qt.gtimg.cn/"
+    },
+    "boundaryNote": "记录误分类数为改正前使用绝对容差1e-7的股票日，未计入其他筛选条件。"
+  },
+  "earlyTradePriceAudit": {
+    "method": "按模拟 CSV 顺序，在 2008、2010、2012 三个建仓年份各取第一笔。档案及独立腾讯未复权行情按人民币分对照。",
+    "checkedAt": "2026-12-02T14:31:53.183411+00:00",
+    "checks": [
+      {
+        "date": "2008-01-03",
+        "code": "000005.SZ",
+        "archiveSha256": "063e137f28320ba1975b862e98245f7fb1b7e4530dcbbcca823b7328e024de6c",
+        "columns": [
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "archiveOHLC": [
+          "7.18",
+          "7.56",
+          "7.12",
+          "7.47"
+        ],
+        "tencentUnadjustedOHLC": [
+          "7.18",
+          "7.56",
+          "7.12",
+          "7.47"
+        ],
+        "ohlcMatch": true,
+        "archiveVolumeLots": 131913.81,
+        "tencentVolumeLots": 131913.81,
+        "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000005,day,2008-01-01,2008-12-31,640,"
+      },
+      {
+        "date": "2010-01-04",
+        "code": "000818.SZ",
+        "archiveSha256": "2e523a87122fef0382a5fb2aad9a443116c4ede671b12bff1f30337a78079edb",
+        "columns": [
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "archiveOHLC": [
+          "7.85",
+          "8.30",
+          "7.85",
+          "8.22"
+        ],
+        "tencentUnadjustedOHLC": [
+          "7.85",
+          "8.30",
+          "7.85",
+          "8.22"
+        ],
+        "ohlcMatch": true,
+        "archiveVolumeLots": 96591.89,
+        "tencentVolumeLots": 96591.89,
+        "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000818,day,2010-01-01,2010-12-31,640,"
+      },
+      {
+        "date": "2012-02-28",
+        "code": "000021.SZ",
+        "archiveSha256": "5db8c420f88a4d3fade8220b94e68e8a7fea4cd4760275a03cacd8e19c9bc6e8",
+        "columns": [
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "archiveOHLC": [
+          "6.21",
+          "6.32",
+          "6.14",
+          "6.28"
+        ],
+        "tencentUnadjustedOHLC": [
+          "6.21",
+          "6.32",
+          "6.14",
+          "6.28"
+        ],
+        "ohlcMatch": true,
+        "archiveVolumeLots": 132993.07,
+        "tencentVolumeLots": 132993.0,
+        "source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000021,day,2012-01-01,2012-12-31,640,"
+      }
+    ]
+  }
+}

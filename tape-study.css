@@ -1,0 +1,18 @@
+.study-report{scroll-margin:16px}.study-finding{padding:13px 16px;margin:15px 0;border-left:3px solid #6450bb;background:#f5f3fe;color:#37305e;line-height:1.55}.study-tabs,.study-inputs,.study-links{display:flex;flex-wrap:wrap;gap:8px}.study-tabs button,.study-inputs select{border:1px solid #d4d5e1;padding:7px 12px;border-radius:7px;background:white;color:#45465e;font-size:14px}.study-tabs button[aria-pressed=true]{color:#493996;background:#f3f0fe;border-color:#9e8fd4;font-weight:600}
+.study-comparison th,.study-comparison td,.study-report [data-part=Years] td{font-size:14px}.study-comparison th:first-child,.study-comparison td:first-child{text-align:left}.study-comparison td strong{font-variant-numeric:tabular-nums;font-weight:650}.study-comparison td small{display:block;white-space:nowrap;line-height:1.6;color:#65657a}.study-comparison .study-pass{color:#41378c;font-weight:650}.study-details{margin-top:12px}.study-details summary{font-weight:580;cursor:pointer}.study-inputs{margin:15px 0;gap:12px}.study-inputs label{display:grid;gap:4px;color:#595a71;font-size:13px}.study-report [data-part=Day],.study-report [data-part=Rule]{font-size:14px;line-height:1.65}.study-links a,.study-entry a{color:#493796}.study-links{gap:16px;font-size:14px}.study-entry{margin:0 0 10px;text-align:right;font-size:14px}.study-cross{min-width:610px}.study-report [data-part=Sources] p{margin:5px 0}.study-detail-table{min-width:700px}
+@media(max-width:600px){.study-tabs{gap:5px}.study-tabs button{padding:6px 8px}.study-entry{text-align:left}.study-inputs{gap:8px}.study-cross{min-width:580px}.study-comparison th,.study-comparison td{padding:8px;font-size:13px}.study-inputs label{min-width:0}.study-inputs select{max-width:100%}}
+
+.study-daily{padding:13px 20px;margin:0 0 14px}.study-daily summary{cursor:pointer;font-size:15px;color:#383454}.study-daily summary span{font-size:13px;margin-left:12px;color:#69677c}.study-daily td:last-child{white-space:normal;text-align:left;line-height:1.6}.study-daily th:last-child{text-align:left}.study-daily td:first-child{min-width:132px}.study-daily .table-wrap{margin-top:8px}
+
+.study-entry{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 16px}#weak-study .study-cross td{vertical-align:top}#weak-study .study-cross td small:last-child{color:#6a697c}@media(max-width:600px){.study-entry{justify-content:flex-start}}
+.study-equity{margin:18px 3px 6px;font-size:13px;color:#5e5e72}.study-equity svg{display:block;width:100%;height:108px;margin:6px 0;background:#f9f8fc}.study-equity line{stroke:#aaa7bb;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.study-equity polyline{fill:none;stroke:#6450ad;stroke-width:1.7;vector-effect:non-scaling-stroke}.study-curve-range{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+
+#payoff .payoff-grid td{vertical-align:top}
+#payoff .payoff-grid td small{line-height:1.65}
+#payoff .payoff-grid td:first-child small{font-size:11px;color:#6d6980}
+.payoff-detail-table{min-width:790px}
+#payoff .payoff-detail-table td{vertical-align:middle}
+.payoff-picker{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:13px;color:#595a71}
+.payoff-picker select{padding:5px 8px;border:1px solid #d4d5e1;border-radius:6px;background:white}
+#payoffRule,#payoffDay{font-size:14px;line-height:1.65}
+#payoffMethod p{margin:8px 0}

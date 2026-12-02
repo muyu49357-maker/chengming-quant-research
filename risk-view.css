@@ -1,0 +1,29 @@
+#universeReport {grid-template-columns:minmax(0,1fr);}
+#universeReport > .card {min-width:0;}
+#riskResearch {border-top:3px solid #544491;}
+#riskResearch .risk-rule-head {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;}
+#riskResearch .risk-rule-head h3 {margin:0;font-size:1.05rem;line-height:1.5;}
+.risk-verdict {font-size:.88rem;font-weight:650;}
+.risk-verdict.met {color:#176451;}
+.risk-verdict.miss {color:#804926;}
+#riskResearch .risk-metrics {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;}
+.risk-report-line {line-height:1.7;}
+.risk-correction {font-size:.85rem;color:#694723;line-height:1.6;}
+.risk-details {border-top:1px solid #e6e5ed;padding:12px 0;}
+.risk-details summary {font-size:1rem;font-weight:620;cursor:pointer;}
+.risk-details .table-wrap {margin-top:10px;}
+.risk-details .caption {margin:8px 0 0;}
+.risk-method p {font-size:.9rem;line-height:1.7;color:#47495c;}
+.risk-downloads {display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;font-size:.88rem;}
+.risk-downloads a {color:#514180;text-underline-offset:.2rem;}
+.paper-panel {margin-top:16px;min-width:0;}
+.paper-panel .caption {line-height:1.65;}
+.paper-panel .risk-details {margin-top:16px;}
+.paper-counts {display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:16px;font-size:.9rem;}
+.paper-counts b {font-variant-numeric:tabular-nums;}
+@media (max-width:640px) {
+  #riskResearch .risk-metrics {gap:6px;}
+  #riskResearch .risk-metrics article {padding:10px 6px;}
+  #riskResearch .risk-metrics article b {font-size:clamp(1.15rem,4.8vw,1.6rem);}
+  #riskResearch .risk-metrics article small {font-size:.75rem;}
+}
