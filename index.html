@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"><link rel="stylesheet" href="heat-study.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"><link rel="stylesheet" href="heat-study.css"><link rel="stylesheet" href="diverse-study.css"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -13,18 +13,37 @@
 <symbol id="dip" viewBox="0 0 24 24"><path d="m3 6 6 6 4-3 8 10m0-6v6h-6"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V4m7 16V9"/></symbol>
 </defs></svg>
-<header><div class="head-inner"><a class="brand" href="#overview"><span class="logo"><svg><use href="#brand"/></svg></span>澄明量化</a><nav aria-label="主导航"><button data-view="overview" class="active">五年策略对比</button><button data-view="daily">主板每日选股</button><button data-view="index-strategy">指数与超短</button><button data-view="largecap">历史研究</button></nav><button class="import" id="importBtn" hidden><svg><use href="#upload"/></svg>导入日线</button></div></header>
+<header><div class="head-inner"><a class="brand" href="#overview"><span class="logo"><svg><use href="#brand"/></svg></span>澄明量化</a><nav aria-label="主导航"><button data-view="index-strategy" class="active">主板策略研究</button><button data-view="daily">主板每日选股</button><button data-view="overview">五年策略对比</button><button data-view="largecap">历史研究</button></nav><button class="import" id="importBtn" hidden><svg><use href="#upload"/></svg>导入日线</button></div></header>
 <main>
 <div class="heading"><div><div class="context"><span class="live-dot"></span>A 股研究工作台</div><h1 id="title">策略总览</h1><p id="subtitle">检验选股信号，追踪组合表现。</p></div><div class="snapshot"><span id="asofLabel">最近行情</span><strong id="asof">载入中</strong></div></div>
 <p id="notice" role="status" hidden></p>
 <section id="indexStrategy" class="ix-workspace" hidden aria-label="主板指数策略与超短情绪">
   <div class="iex-switch" role="group" aria-label="指数研究视图">
-    <button type="button" data-ix-tab="heat" aria-pressed="true">封板、人气与 K 线</button>
+    <button type="button" data-ix-tab="diverse" aria-pressed="true">主板多策略</button>
+    <button type="button" data-ix-tab="heat" aria-pressed="false">封板、人气与 K 线</button>
     <button type="button" data-ix-tab="cycle" aria-pressed="false">情绪周期与补涨龙</button>
     <button type="button" data-ix-tab="results" aria-pressed="false">指数策略回测</button>
     <button type="button" data-ix-tab="signals" aria-pressed="false">指数策略每日入选</button>
     <button type="button" data-ix-tab="legacy" aria-pressed="false">盘面与题材</button>
   </div>
+  <section id="diverseView" hidden aria-labelledby="dvTitle">
+    <section class="card cycle-section"><div class="cycle-heading"><div><h2 id="dvTitle">主板多策略 · 留出检验</h2><p id="dvRange" class="ix-note"></p></div><button type="button" id="dvToDaily" class="method-btn">看当日入选 ↓</button></div>
+      <p id="dvStatus" class="ix-status" role="status">正在读取策略报告…</p><button id="dvRetry" type="button" class="method-btn" hidden>重新读取</button>
+      <div id="dvBody" hidden><p id="dvFinding" class="cycle-finding"></p><div class="dv-evidence" id="dvEvidence"></div><div id="dvYearly"></div>
+      <p id="dvSelection" class="ix-context"></p><p id="dvValidation" class="ix-note"></p>
+      <div class="cycle-filters"><label>检验区间<select id="dvPeriod"></select></label><label>对比策略<select id="dvStrategy"></select></label>
+      <label>筛选条件<select id="dvCut"><option value="all">全部记录</option><option value="selected">验证段预选</option><option value="sample">平仓至少 30 笔</option><option value="win">出手胜率 &gt; 60%</option><option value="payoff">盈亏比 ≥ 1.50 倍</option><option value="net">扣费收益为正</option><option value="pass">同时满足四项门槛</option><option value="confirmed">预选且留出达标</option></select></label>
+      <label>排序<select id="dvSort"><option value="">冻结规则顺序</option><option value="payoff">盈亏比由高到低</option><option value="winRate">出手胜率由高到低</option><option value="netReturn">扣费收益由高到低</option><option value="dateHitRate">日期命中率由高到低</option><option value="maxDrawdown">最大回撤由低到高</option></select></label></div>
+      <div id="dvRows" aria-live="polite"></div><details class="ix-stages" id="dvDetails"><summary>查看冻结规则、股票池与成交费用</summary><div id="dvRules"></div></details>
+      <div class="iex-downloads"><a href="api/index-strategy/diverse-trades.csv" download>下载逐笔模拟记录 CSV</a><a href="api/index-strategy/diverse-equity.csv" download>下载逐日账户净值 CSV</a><a href="api/index-strategy/diverse-audit.json" download>下载冻结规则与核验清单 JSON</a></div></div>
+    </section>
+    <section class="card cycle-section" id="dvDaily" aria-labelledby="dvDailyTitle"><div class="cycle-heading"><div><h2 id="dvDailyTitle">每日收盘选股</h2><p class="ix-note">按所选交易日收盘的行情筛选。个股 K 线默认截至信号日；点击复盘才显示后来实际模拟建仓、平仓的日期和扣费结果。</p></div></div>
+      <div class="ix-toolbar cycle-date"><label for="dvDate">信号日期</label><input type="date" id="dvDate"><div class="ix-date-controls"><button type="button" id="dvPrev">上一交易日</button><button type="button" id="dvNext">下一交易日</button><button type="button" id="dvRecent">最近有信号日</button><button type="button" id="dvLatest">最新收盘</button></div></div>
+      <div class="cycle-filters"><label>当日股票池<select id="dvPool"><option value="main">主研究账户</option><option value="security">证券隔离账户</option></select></label><label>入选策略<select id="dvDailyStrategy"></select></label><label>名单范围<select id="dvDailyRole"><option value="all">全部研究信号</option><option value="selected">验证段预选策略</option></select></label></div>
+      <p id="dvDayStatus" class="ix-status" role="status"></p><button type="button" id="dvDayRetry" class="method-btn" hidden>重新读取该日</button>
+      <div id="dvMarket"></div><p id="dvDayScope" class="ix-note"></p><div id="dvPicks"></div><div id="dvDiagnostics"></div>
+    </section>
+  </section>
   <section id="heatView" hidden aria-label="封板、人气与低位补涨研究">
     <section class="card cycle-section"><div class="cycle-heading"><div><h2>断板后的低位补涨</h2><p class="ix-note">用收盘时已知的封板质量、主板炸板率、交易人气和沪深 300 走势逐日选股。</p></div><a class="heat-anchor" href="#heatResults">查看分段实测 ↓</a></div>
       <div class="hc-bar heat-studies"><label>策略研究 <select id="heatBatch"><option value="one">封板与人气 · 四套冻结规则</option><option value="two">低位补涨 · 验证段择优</option><option value="three">回踩承接 · 次日限价</option></select></label></div>
@@ -209,5 +228,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="heat-study.js"></script>
+<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="heat-study.js"></script><script src="diverse-study.js"></script>
 </body></html>

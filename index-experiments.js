@@ -8,7 +8,7 @@
     ? (signed && x > 0 ? '+' : '') + fmt(x, 2) + '%' : '—';
   const ratio = x => Number.isFinite(x) ? fmt(x, 2) + ' 倍' : '—';
   const safe = escapeHtml;
-  const phases = new Set(['heat', 'cycle', 'results', 'signals', 'legacy']);
+  const phases = new Set(['diverse', 'heat', 'cycle', 'results', 'signals', 'legacy']);
   let data, reportTask, tab, signal, dateValue, ticket = 0, legacyCalendar, focusThemes = false;
 
   function selectOptions(node, pairs) {
@@ -20,7 +20,7 @@
     return r.json();
   }
   function showNav(key, write) {
-    if (!phases.has(key)) key = 'heat';
+    if (!phases.has(key)) key = 'diverse';
     tab = key;
     ticket++;
     for (const b of root.querySelectorAll('[data-ix-tab]')) {
@@ -32,7 +32,8 @@
     el('iexLegacy').hidden = tab !== 'legacy';
     el('cycleView').hidden = tab !== 'cycle';
     el('heatView').hidden = tab !== 'heat';
-    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || Boolean(data);
+    el('diverseView').hidden = tab !== 'diverse';
+    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || tab === 'diverse' || Boolean(data);
     el('iexRetry').hidden = true;
     if (write) {
       const u = new URL(location.href);
@@ -41,7 +42,7 @@
       history.replaceState(history.state, '', u);
     }
     if (tab !== 'legacy') focusThemes = false;
-    if (tab === 'heat' || tab === 'cycle') {
+    if (tab === 'heat' || tab === 'cycle' || tab === 'diverse') {
       el('asofLabel').textContent = '收盘日期';
       el('asof').textContent = '读取中';
       dispatchEvent(new Event(tab+'-enter'));
@@ -59,7 +60,7 @@
     if (root.hidden) { ticket++; return; }
     const q = new URL(location.href).searchParams;
     focusThemes = q.get('panel') === 'themes';
-    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : q.has('cycleDate') ? 'cycle' : 'heat'), false);
+    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : q.has('cycleDate') ? 'cycle' : ['heatBatch','heatDate','heatRule','heatStock'].some(k=>q.has(k)) ? 'heat' : 'diverse'), false);
   }
   function passCount(strategy) {
     return data.periods.filter(p => p.stats[strategy.id]?.pass === true).length;

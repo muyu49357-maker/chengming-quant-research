@@ -24,7 +24,7 @@
   }
   function reviewEnd(){
     const trade=selected.trade||{};
-    return trade.exitDate||(trade.cancelled?trade.orderDate:'');
+    return trade.exitDate||(trade.cancelled?trade.orderDate:trade.entryDate)||'';
   }
   function lastDay(){return review&&reviewEnd()?reviewEnd():asOf;}
   function key(s){return s.code+(s.strategy?'|'+s.strategy:'');}
@@ -68,8 +68,8 @@
     const end=lastDay();const trade=selected.trade||{};
     el('hcTitle').textContent=selected.name+' · 日 K 线';
     el('hcReview').hidden=!(natural(reviewEnd()) && reviewEnd()>asOf);
-    el('hcReview').textContent=review?'回到信号日':'复盘至'+(trade.cancelled?'撤单日 ':/退市/.test(trade.reason||'')?'退市结算 ':'平仓 ')+(reviewEnd()||'');
-    el('hcRange').textContent=(review?(trade.cancelled?'未成交委托复盘':'平仓复盘'):'截至所选日期')+'　'+end;
+    el('hcReview').textContent=review?'回到信号日':'复盘至'+(trade.cancelled?'撤单日 ':/退市/.test(trade.reason||'')?'退市结算 ':trade.exitDate?'平仓 ':'建仓 ')+(reviewEnd()||'');
+    el('hcRange').textContent=(review?(trade.cancelled?'未成交委托复盘':trade.exitDate?'平仓复盘':'建仓复盘'):'截至所选日期')+'　'+end;
     el('hcQuote').textContent='正在读取日线…';el('hcSource').textContent='';el('hcMarkers').textContent='';el('hcRetry').hidden=true;
     draw();
     try{
@@ -93,9 +93,9 @@
     const legends=[['上涨',palette.up],['下跌',palette.down],...marks().map(m=>[m[1]+' '+m[0],m[2]])];
     el('hcMarkers').replaceChildren(...legends.map(([label,color])=>{const s=document.createElement('span');s.className='hc-mark';const i=document.createElement('i');i.style.background=color;s.append(i,document.createTextNode(label));return s;}));
     const trade=selected.trade||{};
-    const note=!review?'':trade.cancelled?(' 次日开盘 '+format(+trade.open)+' 元，委托上限 '+format(+trade.limit)+' 元，未成交。'):
-      (' 本笔扣费收益 '+(trade.netPct!==''&&Number.isFinite(Number(trade.netPct))?format(Number(trade.netPct))+'%':'待核')+'。'+
-       (/退市/.test(trade.reason||'')?trade.reason+'，结算日无成交 K 线。':''));
+    const note=!review?'':trade.cancelled?(trade.open!=null&&trade.limit!=null?' 次日开盘 '+format(+trade.open)+' 元，委托上限 '+format(+trade.limit)+' 元，未成交。':' 本笔委托未成交。'):
+      (trade.exitDate?' 本笔扣费收益 '+(trade.netPct!=null&&trade.netPct!==''&&Number.isFinite(Number(trade.netPct))?format(Number(trade.netPct))+'%':trade.quoteGap?'含报价缺口，待核':'待核')+'。':' 截至归档仍未平仓。')+
+       (/退市/.test(trade.reason||'')?trade.reason+'，结算日无成交 K 线。':'');
     el('hcSource').textContent=lastSource+' · '+(selected.code==='hs300'?'指数点位':'不复权价格（元）')+' · 下栏为成交量。显示 '+bars.length+' 个成交日，'+bars[0][0]+' 至 '+bars.at(-1)[0]+'。'+note;
     draw();
   }

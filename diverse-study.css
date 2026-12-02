@@ -1,0 +1,30 @@
+#diverseView { display:grid; gap:1rem; }
+#diverseView[hidden], #dvBody[hidden] { display:none; }
+#diverseView .cycle-section, #dvBody, #dvDaily { min-width:0; }
+#diverseView .cycle-heading h2 { margin:0; }
+#diverseView .cycle-filters { margin:1rem 0; }
+#diverseView select { width:auto; max-width:100%; }
+#dvRules { line-height:1.65; }
+#dvDetails { margin:1rem 0 .7rem; }
+#dvDaily { scroll-margin-top:.7rem; }
+.dv-evidence { display:grid; gap:.7rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dv-evidence article { background:#faf9fd; border:1px solid #e7e3ef; border-radius:.65rem; padding:.8rem 1rem; }
+.dv-evidence strong { display:block; font-size:1rem; }
+.dv-evidence p { padding:0; margin:.28rem 0; line-height:1.5; }
+.dv-evidence small, .dv-scope { color:#605d73; }
+.dv-scope { font-size:.84rem; line-height:1.55; }
+#dvRows tbody th small { display:block; font-weight:400; color:#615b72; }
+#dvRows .dv-pass { color:#146653; font-weight:650; }
+#dvPicks .dv-stock { border:0; padding:0; background:none; color:#49398a; text-decoration:underline; text-underline-offset:.2rem; font-weight:700; }
+#dvPicks .dv-stock:focus-visible { outline:2px solid #55419c; }
+#dvPicks h4 { margin:0 0 .35rem; }
+#dvMarket:empty,#dvDayScope:empty { display:none; }
+@media(max-width:700px){
+  #diverseView .cycle-filters label { max-width:100%;min-width:0; }
+  #diverseView .cycle-filters select { max-width:100%; }
+  .dv-evidence {grid-template-columns:1fr;}
+  #dvRows th, #dvRows td { overflow-wrap:anywhere; }
+}
+
+#dvPicks .dv-compare { border:0;border-bottom:1px solid #c7bfdf;background:none;padding:.18rem 0;color:#54427f;font-size:.82rem;margin-top:.25rem; }
+#dvRows { scroll-margin:1rem; }
