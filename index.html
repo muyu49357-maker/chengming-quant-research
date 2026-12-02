@@ -34,7 +34,16 @@
       <div class="cycle-filters"><label>检验区间<select id="dvPeriod"></select></label><label>对比策略<select id="dvStrategy"></select></label>
       <label>筛选条件<select id="dvCut"><option value="all">全部记录</option><option value="selected">验证段预选</option><option value="sample">平仓至少 30 笔</option><option value="win">出手胜率 &gt; 60%</option><option value="payoff">盈亏比 ≥ 1.50 倍</option><option value="net">扣费收益为正</option><option value="pass">同时满足四项门槛</option><option value="confirmed">预选且留出达标</option></select></label>
       <label>排序<select id="dvSort"><option value="">冻结规则顺序</option><option value="payoff">盈亏比由高到低</option><option value="winRate">出手胜率由高到低</option><option value="netReturn">扣费收益由高到低</option><option value="dateHitRate">日期命中率由高到低</option><option value="maxDrawdown">最大回撤由低到高</option></select></label></div>
-      <div id="dvRows" aria-live="polite"></div><details class="ix-stages" id="dvDetails"><summary>查看冻结规则、股票池与成交费用</summary><div id="dvRules"></div></details>
+      <details class="ix-stages dv-curve" id="dvCurve"><summary>查看账户净值与回撤曲线</summary>
+        <div class="cycle-filters"><label>曲线账户<select id="dqAccount"></select></label><label>曲线策略<select id="dqRule"></select></label>
+        <label class="dq-check"><input type="checkbox" id="dqBenchmark">叠加沪深 300 价格指数</label></div>
+        <p id="dqStatus" class="ix-note" role="status"></p><button type="button" class="method-btn" id="dqRetry" hidden>重新读取曲线</button>
+        <div id="dqContent" hidden><div id="dqFigures"></div><p id="dqScope" class="ix-note"></p>
+        <canvas id="dqPlot" tabindex="0" role="img" aria-describedby="dqPoint dqHelp" aria-label="账户累计扣费收益与对应收盘回撤"></canvas>
+        <label class="dq-seek" for="dqDate">查看交易日<input id="dqDate" type="range" min="0" max="0" step="1"></label>
+        <p id="dqPoint" role="status"></p><p id="dqHelp" class="ix-note">点按图线或拖动日期滑块查看当日收盘。键盘左右键逐日移动，Home、End 跳至起止日。</p>
+        </div></details>
+      <div id="dvRows" aria-live="polite"></div><details class="ix-stages" id="dvCostBox"><summary>成本压力测试 · 单边摩擦从 0.125% 增至 0.25%</summary><div class="cycle-filters"><label>模拟账户<select id="dvCostPeriod" aria-label="成本压力测试区间"></select></label></div><p class="dv-scope" id="dvCostStatus" role="status"></p><div id="dvCostRows"></div><a href="api/index-strategy/diverse-costs.json" download>下载成本复算结果</a></details><details class="ix-stages" id="dvDetails"><summary>查看冻结规则、股票池与成交费用</summary><div id="dvRules"></div></details>
       <div class="iex-downloads"><a href="api/index-strategy/diverse-trades.csv" download>下载逐笔模拟记录 CSV</a><a href="api/index-strategy/diverse-equity.csv" download>下载逐日账户净值 CSV</a><a href="api/index-strategy/diverse-audit.json" download>下载冻结规则与核验清单 JSON</a></div></div>
     </section>
     <section class="card cycle-section" id="dvDaily" aria-labelledby="dvDailyTitle"><div class="cycle-heading"><div><h2 id="dvDailyTitle">每日收盘选股</h2><p class="ix-note">按所选交易日收盘的行情筛选。个股 K 线默认截至信号日；点击复盘才显示后来实际模拟建仓、平仓的日期和扣费结果。</p></div></div>
@@ -228,5 +237,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="heat-study.js"></script><script src="diverse-study.js"></script>
+<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="heat-study.js"></script><script src="diverse-equity.js"></script><script src="diverse-study.js"></script><script src="diverse-costs.js"></script>
 </body></html>

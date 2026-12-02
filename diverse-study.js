@@ -90,6 +90,7 @@
         ' · '+format(p.sessions??p.days)+' 个交易日</small><p class="dv-scope">'+esc(p.scope || scopes[p.id] || '')+'</p>'+table+'</section>';
     });
     el('dvRows').innerHTML=sections.join('') || empty('近五年内没有该研究可核实的分段结果。');
+    window.diverseEquity?.sync(region,filter);
   }
   function yearly() {
     const years=periods.filter(p=>/^holdout[0-9]{4}$/.test(p.id)).sort((a,b)=>a.start.localeCompare(b.start));
@@ -157,6 +158,7 @@
       (report.method||[]).filter(m=>m!==report.selection?.criteria).map(m=>'<p>'+esc(m)+'</p>').join('')+(report.sourceNote?'<p>'+esc(report.sourceNote)+'</p>':'')+
       (coverage?'<p>'+esc(coverage)+'。</p>':'')+(sources.length?'<p>'+sources.join(' · ')+'</p>':'');
     el('dvDate').min=report.dates[0];el('dvDate').max=report.asOf;
+    window.diverseEquity?.setup(report,periods.map(p=>({...p,label:title(p)})));
     el('dvBody').hidden=false;el('dvStatus').hidden=true;el('dvRetry').hidden=true;results();
   }
   const metricNames={change:'当日涨跌幅',ret5:'近 5 日收益',ret20:'近 20 日收益',ret60:'近 60 日收益',

@@ -28,3 +28,27 @@
 
 #dvPicks .dv-compare { border:0;border-bottom:1px solid #c7bfdf;background:none;padding:.18rem 0;color:#54427f;font-size:.82rem;margin-top:.25rem; }
 #dvRows { scroll-margin:1rem; }
+.dv-curve { margin:1.1rem 0; padding:.8rem 1rem; border:1px solid #dcd6e7; border-radius:.55rem; }
+.dv-curve summary { cursor:pointer;color:#4b3c77;font-weight:650; }
+#diverseView .dv-curve .cycle-filters { margin:.8rem 0 .5rem; }
+#diverseView .dv-curve .dq-check { display:inline-flex;flex-direction:row;align-items:center;gap:.35rem; }
+#dqFigures { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem; }
+#dqFigures>div { min-width:0;background:#f7f6fa;padding:.6rem;border-radius:.4rem; }
+#dqFigures span,#dqFigures strong { display:block; }
+#dqFigures span,.dq-seek { color:#615e70;font-size:.8rem; }
+#dqFigures strong { margin-top:.15rem;font-size:1rem;font-variant-numeric:tabular-nums; }
+#dqFigures button { border:0;border-bottom:1px solid #bfafda;color:#514376;padding:0;background:none;font-size:inherit;font-weight:650; }
+#dqPlot { display:block; width:100%;height:clamp(245px,30vw,330px);touch-action:pan-y; }
+.dq-seek { display:flex;align-items:center;gap:.7rem; }
+#dqDate { width:100%;min-width:0;accent-color:#564489; }
+#dqPoint { font-variant-numeric:tabular-nums;font-size:.9rem;min-height:1.5em; }
+#dqHelp { font-size:.8rem; }
+@media(max-width:650px){#dqFigures{grid-template-columns:repeat(2,minmax(0,1fr))}.dv-curve{padding:.65rem}}
+
+#dvCostBox {margin: .85rem 0}
+#dvCostRows {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem;margin:.7rem 0}
+#dvCostRows article {min-width:0;border:1px solid #e7e3ef;border-radius:.65rem;padding:.7rem;background:#faf9fd}
+#dvCostRows h4 {margin:0 0 .4rem}
+#dvCostRows table {width:100%;min-width:0;border-collapse:collapse;font-size:.83rem}
+#dvCostRows th,#dvCostRows td {padding:.32rem .2rem;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}
+#dvCostRows th:first-child {text-align:left}
