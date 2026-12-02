@@ -22,7 +22,7 @@
     if(row.length){row.push(value.replace(/\r$/,''));rows.push(row);}
     const header=rows.shift(),idx=s=>header.indexOf(s),out=new Map();
     for(const r of rows)out.set([r[idx('signalDate')],r[idx('strategy')],r[idx('code')]].join('|'),{
-      status:r[idx('status')],entryDate:r[idx('entryDate')],exitDate:r[idx('exitDate')],netPct:r[idx('netPct')],reason:r[idx('reason')]});
+      status:r[idx('status')],entryDate:r[idx('entryDate')],exitDate:r[idx('exitDate')],netPct:r[idx('netPct')],reason:r[idx('reason')],orderDate:r[idx('orderDate')],open:r[idx('entryOpenRaw')],limit:r[idx('entryLimitRaw')],cancelled:r[idx('gapCancelled')]?.toLowerCase()==='true'});
     return out;
   }
   function ledger(){
@@ -45,7 +45,7 @@
       if(!p.sessions)return heading+'<p class="iex-empty">尚无按时归档的收盘记录。</p></section>';
       const headers=['策略','平仓 / 已发信号','出手胜率','盈亏比','扣费组合收益','最大回撤','日期命中率','可核验日'];
       const rows=report.strategies.map(s=>{
-        const h=p.stats[s.id],status=batch!=='one'&&p.id==='holdout'&&!preselected().includes(s.id)?'未入围 · 对照':h.pass?'全部达标':[!h.eligibleSample?'样本不足':'',!h.completeCoverage?'覆盖有缺口':'',!h.metricsPass&&h.eligibleSample?'指标未达标':''].filter(Boolean).join(' · ')||'观察中';
+        const h=p.stats[s.id],status=h.available===false?'模型训练期':batch!=='one'&&p.id==='holdout'&&!preselected().includes(s.id)?'未入围 · 对照':h.pass?'全部达标':[!h.eligibleSample?'样本不足':'',!h.completeCoverage?'覆盖有缺口':'',!h.metricsPass&&h.eligibleSample?'指标未达标':''].filter(Boolean).join(' · ')||'观察中';
         const cells=[num(h.closed)+' / '+num(h.signals),pct(h.winRate)+'<small>'+num(h.wins)+' 笔盈利</small>',Number.isFinite(h.payoff)?num(h.payoff,2)+' 倍':'—',pct(h.netReturn),pct(h.maxDrawdown),pct(h.dateHitRate)+'<small>'+num(h.hitDays)+' 命中 / '+num(h.settledDays)+' 已结日</small>',num(h.coverageDays)+' / '+num(p.sessions)];
         return '<tr><th scope="row">'+esc(s.name)+(batch!=='one'&&preselected().includes(s.id)?' · 入围':'')+'<small>'+status+'</small></th>'+cells.map((v,i)=>'<td data-col="'+headers[i+1]+'">'+v+'</td>').join('')+'</tr>';
       }).join('');
