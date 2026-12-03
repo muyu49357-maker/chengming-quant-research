@@ -8,7 +8,7 @@
     ? (signed && x > 0 ? '+' : '') + fmt(x, 2) + '%' : '—';
   const ratio = x => Number.isFinite(x) ? fmt(x, 2) + ' 倍' : '—';
   const safe = escapeHtml;
-  const phases = new Set(['annboard', 'diverse', 'heat', 'cycle', 'results', 'signals', 'legacy']);
+  const phases = new Set(['events', 'emotion', 'annboard', 'diverse', 'heat', 'cycle', 'results', 'signals', 'legacy']);
   let data, reportTask, tab, signal, dateValue, ticket = 0, legacyCalendar, focusThemes = false;
 
   function selectOptions(node, pairs) {
@@ -20,7 +20,7 @@
     return r.json();
   }
   function showNav(key, write) {
-    if (!phases.has(key)) key = 'annboard';
+    if (!phases.has(key)) key = 'emotion';
     tab = key;
     ticket++;
     for (const b of root.querySelectorAll('[data-ix-tab]')) {
@@ -35,11 +35,13 @@
     el('iexForward').hidden = tab !== 'results' || !data;
     el('iexSignals').hidden = tab !== 'signals' || !data;
     el('iexLegacy').hidden = tab !== 'legacy';
+    el('emotionView').hidden = tab !== 'emotion';
+    el('eventsView').hidden = tab !== 'events';
     el('cycleView').hidden = tab !== 'cycle';
     el('heatView').hidden = tab !== 'heat';
     el('diverseView').hidden = tab !== 'diverse';
     el('annboardView').hidden = tab !== 'annboard';
-    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || tab === 'diverse' || tab === 'annboard' || Boolean(data);
+    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || tab === 'diverse' || ['annboard','events','emotion'].includes(tab) || Boolean(data);
     el('iexRetry').hidden = true;
     if (write) {
       const u = new URL(location.href);
@@ -48,7 +50,7 @@
       history.replaceState(history.state, '', u);
     }
     if (tab !== 'legacy') focusThemes = false;
-    if (tab === 'heat' || tab === 'cycle' || tab === 'diverse' || tab === 'annboard') {
+    if (tab === 'heat' || tab === 'cycle' || tab === 'diverse' || ['annboard','events','emotion'].includes(tab)) {
       el('asofLabel').textContent = '收盘日期';
       el('asof').textContent = '读取中';
       dispatchEvent(new Event(tab+'-enter'));
@@ -66,7 +68,7 @@
     if (root.hidden) { ticket++; return; }
     const q = new URL(location.href).searchParams;
     focusThemes = q.get('panel') === 'themes';
-    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : (q.has('cycleDate') || q.has('nodeDragonDate')) ? 'cycle' : ['heatBatch','heatDate','heatRule','heatStock'].some(k=>q.has(k)) ? 'heat' : ['diverseDate','diversePeriod','diverseRule'].some(k=>q.has(k)) ? 'diverse' : 'annboard'), false);
+    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : (q.has('cycleDate') || q.has('nodeDragonDate')) ? 'cycle' : ['heatBatch','heatDate','heatRule','heatStock'].some(k=>q.has(k)) ? 'heat' : ['diverseDate','diversePeriod','diverseRule'].some(k=>q.has(k)) ? 'diverse' : ['annDate','annPeriod','annRule','annPick','annPool'].some(k=>q.has(k)) ? 'annboard' : q.has('eventDate') ? 'events' : 'emotion'), false);
   }
   function passCount(strategy) {
     return data.periods.filter(p => p.stats[strategy.id]?.pass === true).length;
