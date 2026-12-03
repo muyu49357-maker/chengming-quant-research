@@ -4,6 +4,7 @@ function pagesFile(route) {
   if (!route.startsWith('/api/')) return route;
   const url = new URL(route, 'https://snapshot.invalid');
   const path = url.pathname.slice(1);
+  if (path === 'api/all/event-round' && typeof DecompressionStream === 'function') return path + '.bin';
   if (path.startsWith('api/index-strategy/')) return path;
   if (path.endsWith('.csv')) return path;
   const date = url.searchParams.get('date');
