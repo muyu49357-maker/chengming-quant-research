@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"><link rel="stylesheet" href="heat-study.css"><link rel="stylesheet" href="diverse-study.css"><link rel="stylesheet" href="annboard-study.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css?v=503cf0a5ee076727"><link rel="stylesheet" href="daily.css?v=e1f0852a60d6afbe"><link rel="stylesheet" href="risk-view.css?v=471830b4ed0e8bee"><link rel="stylesheet" href="intraday.css?v=58176242c5faeb91"><link rel="stylesheet" href="tape-study.css?v=5bd893c1d2dfff2d"><link rel="stylesheet" href="index-strategy.css?v=bf1546e76c4e8e59"><link rel="stylesheet" href="index-themes.css?v=14b025352ec93771"><link rel="stylesheet" href="theme-cycle.css?v=9be4d6ee02f0e712"><link rel="stylesheet" href="heat-study.css?v=74fc08ec78049f8d"><link rel="stylesheet" href="diverse-study.css?v=a7897137e7e699b8"><link rel="stylesheet" href="annboard-study.css?v=cf93f1ddc728d828"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -207,10 +207,28 @@
   </div>
 </section>
 <section id="universeReport" class="all-stack" aria-label="近五年策略复测">
-  <section class="card cycle-section"><div class="card-head"><div><h2>滚动五年 · 全市场冻结策略复测</h2><p id="winSummary" role="status">正在读取近五年报告…</p></div></div>
-  <div class="cycle-filters"><label>研究系列<select id="winGroup"></select></label><label>复测区间<select id="winPeriod"></select></label></div>
-  <p id="winVerdict" class="iex-verdict"></p><p id="winCoverage" class="caption"></p><div id="winRows"></div>
-  <details class="ix-stages"><summary>规则、费用与行情来源</summary><div id="winMethod"></div></details><div class="iex-downloads" id="winLinks"></div>
+  <section class="card cycle-section">
+    <div class="cycle-heading"><div><h2 id="winTitle">盈亏比与组合收益</h2><p id="winSummary" class="ix-note" role="status">正在读取近五年报告…</p></div></div>
+    <div class="cycle-filters"><label>研究系列<select id="winGroup">
+      <option value="main-payoff">沪深主板 · 盈亏比与组合收益</option><option value="base">全 A · 基础策略</option><option value="tape">全 A · 盘面策略</option><option value="weak">全 A · 弱市策略</option><option value="payoff">全 A · 盈亏比原股票池</option><option value="budget">小资金整手模拟</option>
+    </select></label><label id="winPeriodLabel" hidden>复测区间<select id="winPeriod"></select></label></div>
+    <section id="payoff" aria-label="沪深主板盈亏比与组合收益">
+      <p id="wpLoad" class="ix-status" role="status">正在读取逐日回测…</p><button type="button" class="method-btn" id="wpRetry" hidden>重新读取盈亏比报告</button>
+      <div id="wpContent" hidden>
+        <div class="cycle-filters"><label>回测区间<select id="wpPeriod"></select></label><label>选股策略<select id="wpRule"></select></label></div>
+        <div id="wpScores" class="cycle-period"></div>
+        <details id="wpCurves" class="ix-stages"><summary>查看区间组合净值</summary><div id="wpCurveRows"></div></details>
+        <h3 id="wpDailyHeading">逐日模拟入选</h3>
+        <div class="ix-toolbar cycle-date"><label for="wpDate">交易日期</label><input type="date" id="wpDate"><div class="ix-date-controls"><button type="button" id="wpPrev">上一交易日</button><button type="button" id="wpNext">下一交易日</button><button type="button" id="wpSignal">最近有信号日</button><button type="button" id="wpLast">最新收盘日</button></div></div>
+        <p id="wpDayScope" class="ix-note" role="status"></p><div id="wpDayRows"></div>
+        <details class="ix-stages"><summary>选股规则、计费和数据来源</summary><div id="wpMethod"></div></details>
+        <div class="iex-downloads"><a href="api/all/window-payoff-mainboard-trades.csv" download>下载主板逐笔模拟明细 CSV</a><a href="api/all/window-payoff-mainboard-equity.csv" download>下载主板逐日净值 CSV</a></div>
+      </div>
+    </section>
+    <div id="winOther" hidden>
+      <p id="winVerdict" class="iex-verdict"></p><p id="winCoverage" class="caption"></p><div id="winRows"></div>
+      <details class="ix-stages"><summary>规则、费用与行情来源</summary><div id="winMethod"></div></details><div class="iex-downloads" id="winLinks"></div>
+    </div>
   </section>
   <section class="card"><h2>主板选股与模拟入选</h2><div class="iex-downloads"><a href="#index-strategy">指数、超短情绪与题材策略</a><a href="#daily">查看主板逐日归档</a><a href="#largecap">原 100 股规则复测</a></div></section>
 </section>
@@ -270,5 +288,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="node-dragon.js"></script><script src="heat-study.js"></script><script src="diverse-equity.js"></script><script src="diverse-study.js"></script><script src="diverse-costs.js"></script><script src="annboard-study.js"></script>
+<script src="pages-runtime.js?v=c04d0fdc54088f68"></script><script src="trade-candles.js?v=fc8d97e96d993ee0"></script><script src="engine.js?v=0f20e777849cc73b"></script><script src="validation.js?v=55b7669061cc0ae1"></script><script src="daily.js?v=2276150e78470ea1"></script><script src="research.js?v=02f5ae0b5feb0673"></script><script src="compare.js?v=e4b87e1f6202845c"></script><script src="paper-view.js?v=a15bc549fcd47f42"></script><script src="all-daily.js?v=a2df24ed42ca0168"></script><script src="intraday.js?v=4001263d7f45a214"></script><script src="window-payoff.js?v=f7e2845154d1f4de"></script><script src="window-view.js?v=096631556d430053"></script><script src="tape-study-view.js?v=788034dcad732938"></script><script src="index-strategy.js?v=1c181b765b245166"></script><script src="index-experiments.js?v=22d75bbc1e630563"></script><script src="index-themes.js?v=af2d2d65fecb1511"></script><script src="theme-cycle.js?v=671cbf8568706064"></script><script src="node-dragon.js?v=811d6ce4d89d9e52"></script><script src="heat-study.js?v=78b5c4ef0065d573"></script><script src="diverse-equity.js?v=79807a318bfd3df2"></script><script src="diverse-study.js?v=16e0ec7be5025421"></script><script src="diverse-costs.js?v=fa1fd132b912ad1d"></script><script src="annboard-study.js?v=1d1ce4628771eab3"></script>
 </body></html>

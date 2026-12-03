@@ -25,27 +25,51 @@
     $('winLinks').innerHTML=budget?(report.budget?'<a href="api/all/budget-modern-100k-trades.csv" download>下载 10 万元固定名额成交 CSV</a>':''):
       '<a href="api/all/window-'+id+'-trades.csv" download>下载该系列模拟成交 CSV</a><a href="api/all/window-'+id+'-equity.csv" download>下载该系列每日净值 CSV</a>';
   }
-  function anchor(){
-    const groups={'#payoff':'payoff','#weak-study':'weak','#tape-study':'tape'};
-    if(groups[location.hash])$('winGroup').value=groups[location.hash];
+  function requestedGroup(){
+    const groups={'#payoff':'main-payoff','#weak-study':'weak','#tape-study':'tape'};
+    const requested=groups[location.hash]||new URL(location.href).searchParams.get('windowGroup');
+    return [...$('winGroup').options].some(o=>o.value===requested)?requested:'main-payoff';
   }
-  async function enter(){
-    if(selectedView==='daily')window.AllMarketDaily?.mount($('allDailyMount'));
-    if(selectedView!=='overview')return;
+  async function present(){
+    const main=$('winGroup').value==='main-payoff';
+    $('payoff').hidden=!main;$('winOther').hidden=main;$('winPeriodLabel').hidden=main;
+    $('winTitle').textContent=main?'盈亏比与组合收益':'滚动五年 · 全市场冻结策略复测';
+    if(main){
+      window.RollingPayoff.show();
+      return;
+    }
+    $('winSummary').textContent='正在读取近五年报告…';
     try{
-      if(!report){if(!task)task=pagesFetch('/api/all/window-report',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).finally(()=>{task=null;});
-        report=await task;options('winGroup',[...report.catalog.map(g=>[g.id,g.name]),['budget','小资金整手模拟']]);
-        options('winPeriod',[['','全部区间'],...report.periods.map(p=>[p.id,p.label+' · '+p.from+' 至 '+p.to])]);}
-      if(selectedView!=='overview')return;
-      anchor();draw();
-      const tested=report.periods.filter(p=>p.sessions);
-      const rules=report.catalog.flatMap(g=>g.rules.map(r=>[g.id,r.id]));
+      if(!report){
+        if(!task)task=pagesFetch('/api/all/window-report',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).finally(()=>{task=null;});
+        report=await task;
+        const wanted=$('winGroup').value;
+        options('winGroup',[['main-payoff','沪深主板 · 盈亏比与组合收益'],...report.catalog.map(g=>[g.id,g.id==='payoff'?'全 A · 盈亏比原股票池':'全 A · '+g.name]),['budget','小资金整手模拟']]);
+        $('winGroup').value=wanted;
+        options('winPeriod',[['','全部区间'],...report.periods.map(p=>[p.id,p.label+' · '+p.from+' 至 '+p.to])]);
+      }
+      if(selectedView!=='overview'||$('winGroup').value==='main-payoff')return;
+      draw();
+      const tested=report.periods.filter(p=>p.sessions), rules=report.catalog.flatMap(g=>g.rules.map(r=>[g.id,r.id]));
       const meets=r=>r && r.winRate>60 && r.payoff>=1.5 && r.netReturn>0;
       const passed=rules.filter(([group,id])=>tested.length && tested.every(p=>meets(p.rows.find(r=>r.group===group && r.id===id))));
       $('winVerdict').textContent='可核验的 '+tested.length+' 段中，'+passed.length+' / '+rules.length+' 种规则逐段同时满足出手胜率 >60%、盈亏比 ≥1.5 倍、扣费收益为正。';
       $('asof').textContent=report.asOf;$('winSummary').textContent=report.start+' 至 '+report.asOf+'。窗口随最新收盘日期滚动。';
       $('winCoverage').textContent='全 A 完整复测行情截至 '+report.archiveEnd+'。各段重置现金和持仓，完整原股票池缺行情的区间保留为空。';
-    }catch(e){$('winSummary').textContent='五年复测报告暂不可读（'+e.message+'）。';}
+    }catch(e){if(!$('winOther').hidden)$('winSummary').textContent='五年复测报告暂不可读（'+e.message+'）。';}
   }
-  $('winGroup').onchange=draw;$('winPeriod').onchange=draw;addEventListener('research-view',enter);enter();
+  function enter(){
+    if(selectedView==='daily')window.AllMarketDaily?.mount($('allDailyMount'));
+    if(selectedView!=='overview')return;
+    $('winGroup').value=requestedGroup();
+    present();
+  }
+  $('winGroup').onchange=()=>{
+    const u=new URL(location.href),g=$('winGroup').value;
+    if(g==='main-payoff')u.searchParams.delete('windowGroup');else u.searchParams.set('windowGroup',g);
+    u.hash=g==='main-payoff'?'payoff':'overview';
+    history.replaceState(history.state,'',u);
+    present();
+  };
+  $('winPeriod').onchange=draw;addEventListener('research-view',enter);enter();
 })();
