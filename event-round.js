@@ -235,8 +235,7 @@
       }
       market.append(numbers);
     }
-    const emotion = make('a','查看当日主板情绪周期');
-    emotion.href = '?researchTab=emotion&emotionDate='+encodeURIComponent(date)+'#index-strategy';market.append(emotion);
+    market.append(window.mainboardCycle.link(date, report.asOf));
     if (!picks.length) para(area,term ? '该日期没有匹配这只股票的入选记录。' : incomplete.length ? '现有记录中没有可核实的入选，部分筛选输入缺档。':'当天没有触发所选策略。可用“最近有信号日”查看最近一次入选。','iex-empty');
     else for (const c of picks) area.append(stockCard(date,c,id('Account').value));
     const list = make('ul',null,'ab-list');

@@ -59,7 +59,7 @@
     if(c.reason)a.append(make('p',c.reason));return a;
   }
   function draw(j){
-    const output=el('ndDaily');output.replaceChildren();
+    const output=el('ndDaily');output.replaceChildren(window.mainboardCycle.link(j.date, master.asOf));
     const leaders=j.leaders||[],stocks=j.candidates||[];
     if(j.reason)output.append(make('p',j.reason,'ix-note'));
     const board=[];

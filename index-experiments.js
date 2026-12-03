@@ -11,6 +11,34 @@
   const phases = new Set(['events', 'emotion', 'annboard', 'diverse', 'heat', 'cycle', 'results', 'signals', 'legacy']);
   let data, reportTask, tab, signal, dateValue, ticket = 0, legacyCalendar, focusThemes = false;
 
+  let cycleRequest;
+  function readCycle() {
+    if (!cycleRequest) {
+      cycleRequest = json('/api/all/emotion-cycle').then(report => {
+        if (report.method?.version !== 2 || !report.days || !Array.isArray(report.segments)) {
+          throw Error('研究页与情绪周期数据的版本不一致');
+        }
+        return report;
+      }).catch(error => {
+        cycleRequest = null;
+        throw error;
+      });
+    }
+    return cycleRequest;
+  }
+  function cycleLink(day, accountAsOf) {
+    const a = document.createElement('a');
+    a.href = '?researchTab=emotion&emotionDate=' + encodeURIComponent(day) + '#index-strategy';
+    a.textContent = '查看 ' + day + ' 的主板情绪阶段';
+    readCycle().then(report => {
+      const phase = report.days[day];
+      if (!phase || report.asOf !== accountAsOf || !phase.phaseStart) return;
+      a.textContent = '主板情绪 · ' + phase.state + '第 ' + phase.run + ' 个交易日（' + phase.phaseStart + ' 起）';
+    }).catch(() => { /* The direct link remains usable for retries. */ });
+    return a;
+  }
+  window.mainboardCycle = {read:readCycle, link:cycleLink};
+
   function selectOptions(node, pairs) {
     node.replaceChildren(...pairs.map(([id, label]) => new Option(label, id)));
   }

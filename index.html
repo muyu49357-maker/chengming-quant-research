@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css?v=503cf0a5ee076727"><link rel="stylesheet" href="daily.css?v=e1f0852a60d6afbe"><link rel="stylesheet" href="risk-view.css?v=471830b4ed0e8bee"><link rel="stylesheet" href="intraday.css?v=58176242c5faeb91"><link rel="stylesheet" href="tape-study.css?v=5bd893c1d2dfff2d"><link rel="stylesheet" href="index-strategy.css?v=bf1546e76c4e8e59"><link rel="stylesheet" href="index-themes.css?v=14b025352ec93771"><link rel="stylesheet" href="theme-cycle.css?v=9be4d6ee02f0e712"><link rel="stylesheet" href="heat-study.css?v=74fc08ec78049f8d"><link rel="stylesheet" href="diverse-study.css?v=a7897137e7e699b8"><link rel="stylesheet" href="annboard-study.css?v=cf93f1ddc728d828"><link rel="stylesheet" href="emotion-cycle.css?v=a177f40db82e412f"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css?v=503cf0a5ee076727"><link rel="stylesheet" href="daily.css?v=e1f0852a60d6afbe"><link rel="stylesheet" href="risk-view.css?v=471830b4ed0e8bee"><link rel="stylesheet" href="intraday.css?v=58176242c5faeb91"><link rel="stylesheet" href="tape-study.css?v=5bd893c1d2dfff2d"><link rel="stylesheet" href="index-strategy.css?v=bf1546e76c4e8e59"><link rel="stylesheet" href="index-themes.css?v=14b025352ec93771"><link rel="stylesheet" href="theme-cycle.css?v=9be4d6ee02f0e712"><link rel="stylesheet" href="heat-study.css?v=74fc08ec78049f8d"><link rel="stylesheet" href="diverse-study.css?v=a7897137e7e699b8"><link rel="stylesheet" href="annboard-study.css?v=cf93f1ddc728d828"><link rel="stylesheet" href="emotion-cycle.css?v=6c3430adb29d7fce"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -32,21 +32,23 @@
   <section id="eventsView" data-event-round-root aria-label="公告与盘面年度实测" hidden></section>
   <section id="emotionView" aria-labelledby="ecTitle" hidden>
     <section class="card cycle-section">
-      <div class="cycle-heading"><div><h2 id="ecTitle">主板情绪周期</h2><p class="ix-note">按收盘时的赚钱效应、涨跌停与接力强度，逐日识别冰点、混沌和主升。</p></div><a class="method-btn" href="?researchTab=events#index-strategy">公告策略年度实测</a></div>
-      <div class="cycle-filters"><label>交易日期<input type="date" id="ecDate"></label><label>按状态找日期<select id="ecPhase"><option value="">全部状态</option><option>冰点</option><option>混沌</option><option>主升</option></select></label>
-      <button class="method-btn" id="ecPrev">上一日</button><button class="method-btn" id="ecNext">下一日</button><button class="method-btn" id="ecLatest">最近匹配日</button></div>
-      <div role="status" id="ecMessage"></div><div id="ecDetails"></div>
-      <h3>近 60 个交易日的强弱变化</h3><div id="ecTrend"></div><p class="ix-note">点选图中的交易日可回看。分数为过去 60 个交易日中的相对强弱，单位为分。</p>
+      <div class="cycle-heading"><div><h2 id="ecTitle">主板情绪周期</h2><p class="ix-note">沿着上一阶段往后看，连续收盘确认后才切换阶段。可回看任一交易日当时的判断。</p></div><a class="method-btn" href="?researchTab=events#index-strategy">公告策略年度实测</a></div>
+      <div class="cycle-filters ec-controls"><label>回看交易日<input type="date" id="ecDate"></label><label>按阶段找日期<select id="ecPhase"><option value="">全部阶段</option></select></label>
+      <div class="ix-date-controls"><button type="button" id="ecPrev">上一日</button><button type="button" id="ecNext">下一日</button><button type="button" id="ecLatest">最近匹配日</button></div></div>
+      <div role="status" id="ecMessage"></div><div id="ecDetails" aria-live="polite"></div>
+      <div id="ecJourney"></div>
+      <h3>近 60 个交易日的阶段与强弱</h3><div id="ecTrend"></div>
     </section>
-    <section class="card cycle-section"><h2>同一策略在哪种盘面更容易赚钱？</h2><p class="ix-note">按选股信号当天的状态分组。每笔交易和组合沿用原账户的成交与扣费记录。</p>
+    <section class="card cycle-section"><h2>当天盘面与选股</h2><div id="ecTape"></div></section>
+    <section class="card cycle-section"><h2>同一策略在各阶段的表现</h2><p class="ix-note">按信号日收盘时已确认的阶段分组。以下统计覆盖选定的完整回测区间。</p>
       <div class="cycle-filters"><label>回测区间<select id="ecPeriod"></select></label><label>公告策略<select id="ecStrategy"></select></label></div><div id="ecStudy" aria-live="polite"></div></section>
-    <section class="card cycle-section"><details class="ix-stages"><summary>三种状态怎样判定？参考了哪些原帖？</summary>
-      <p>每日五项指标与此前 60 个交易日比较，取各自历史百分位。相同数值取并列中点。上涨广度和涨跌停净家数各占 25%，昨涨停溢价占 20%，收盘封住率和昨日涨停晋级率各占 15%。至少需要 40 个历史有效值；单日须有前两项及至少四项可用，缺项按剩余权重折算。</p>
-      <ul><li><b>冰点</b>　综合分 ≤25，且上涨广度 ≤35% 或跌停数 ≥ 涨停数。</li><li><b>主升</b>　综合分 ≥65，上涨广度 ≥52%，涨停多于跌停，且含当天的近三个交易日至少两天 ≥60 分。</li><li><b>混沌</b>　有效盘面尚未满足冰点或主升条件，可能处于分歧、退潮或初步修复。输入不足另列待核。</li></ul>
+    <section class="card cycle-section"><details class="ix-stages"><summary>周期阶段怎样确认？参考了哪些原帖？</summary>
+      <div id="ecMethod"></div>
+      <p>单日强弱分采用当天五项指标在此前 60 个交易日中的百分位，数值相同取并列中点。上涨广度和涨跌停净家数各占 25%，昨涨停溢价占 20%，收盘封住率和昨日涨停晋级率各占 15%。至少需要 40 个历史有效值。当天须有前两项和至少两项其他指标，缺项按剩余权重折算。</p>
       <p>炒股养家讨论追涨资金反复赚钱或亏损后，买入意愿如何改变。这里用昨涨停溢价和晋级率观察接力者的结果。<a href="https://m.tgb.cn/a/1ykwVHqdlf8?type=hot" target="_blank" rel="noopener">《养家心法论股市》</a></p>
       <p>涅盘重升复盘过指数下跌而短线机会仍活跃的年份。这里把沪深 300 当日涨跌与普通主板广度、梯队并列展示。<a href="https://m.tgb.cn/a/1ykF1BLSWZF" target="_blank" rel="noopener">《2018年年终总结以及2019年展望》</a></p>
       <p>退学炒股记录了个人冲动怎样影响执行。这里据此保留逐日判定和原始成交记录，以便复盘时区分主观感受与当天实际盘面。<a href="https://m.tgb.cn/a/1ykBGTOOa5F?type=hot" target="_blank" rel="noopener">《我和小明》</a></p>
-      <p>三态名称、阈值、权重和持续性条件均为本站研究定义。仅采用沪深主板普通价带有成交股票。部分近端涨跌停价带由行情推算。炸板指日内触及涨停、收盘未封住，日线只能统计家数。封板时间、开板次数须查有逐股记录的题材页面。</p>
+      <p>阶段名称、转换条件、分数和权重均由本站定义。仅采用沪深主板普通价带有成交股票。部分近端涨跌停价带由行情推算。炸板指日内触及涨停、收盘未封住，日线只能统计家数。封板时间、开板次数须查有逐股记录的题材页面。</p>
       <div id="ecSources"></div></details></section>
   </section>
   <section id="annboardView" hidden aria-labelledby="abTitle">
@@ -310,5 +312,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js?v=aa8130b2259f3be5"></script><script src="trade-candles.js?v=fc8d97e96d993ee0"></script><script src="engine.js?v=0f20e777849cc73b"></script><script src="validation.js?v=55b7669061cc0ae1"></script><script src="daily.js?v=2276150e78470ea1"></script><script src="research.js?v=02f5ae0b5feb0673"></script><script src="compare.js?v=e4b87e1f6202845c"></script><script src="paper-view.js?v=a15bc549fcd47f42"></script><script src="all-daily.js?v=a2df24ed42ca0168"></script><script src="intraday.js?v=4001263d7f45a214"></script><script src="window-payoff.js?v=f7e2845154d1f4de"></script><script src="window-view.js?v=096631556d430053"></script><script src="tape-study-view.js?v=788034dcad732938"></script><script src="index-strategy.js?v=1c181b765b245166"></script><script src="index-experiments.js?v=1c416fc7f8eaf5f9"></script><script src="index-themes.js?v=af2d2d65fecb1511"></script><script src="theme-cycle.js?v=671cbf8568706064"></script><script src="node-dragon.js?v=811d6ce4d89d9e52"></script><script src="heat-study.js?v=78b5c4ef0065d573"></script><script src="diverse-equity.js?v=79807a318bfd3df2"></script><script src="diverse-study.js?v=16e0ec7be5025421"></script><script src="diverse-costs.js?v=fa1fd132b912ad1d"></script><script src="annboard-study.js?v=1d1ce4628771eab3"></script><script src="event-round.js?v=1077b28e99e26041"></script><script src="emotion-cycle.js?v=fa1875592330481b"></script>
+<script src="pages-runtime.js?v=b20b29a1d9a6b9f6"></script><script src="trade-candles.js?v=fc8d97e96d993ee0"></script><script src="engine.js?v=0f20e777849cc73b"></script><script src="validation.js?v=55b7669061cc0ae1"></script><script src="daily.js?v=2276150e78470ea1"></script><script src="research.js?v=02f5ae0b5feb0673"></script><script src="compare.js?v=e4b87e1f6202845c"></script><script src="paper-view.js?v=a15bc549fcd47f42"></script><script src="all-daily.js?v=a2df24ed42ca0168"></script><script src="intraday.js?v=4001263d7f45a214"></script><script src="window-payoff.js?v=f7e2845154d1f4de"></script><script src="window-view.js?v=096631556d430053"></script><script src="tape-study-view.js?v=788034dcad732938"></script><script src="index-strategy.js?v=1c181b765b245166"></script><script src="index-experiments.js?v=c4f996b51fc8c2b9"></script><script src="index-themes.js?v=af2d2d65fecb1511"></script><script src="theme-cycle.js?v=671cbf8568706064"></script><script src="node-dragon.js?v=a7abda593750fee5"></script><script src="heat-study.js?v=78b5c4ef0065d573"></script><script src="diverse-equity.js?v=79807a318bfd3df2"></script><script src="diverse-study.js?v=16e0ec7be5025421"></script><script src="diverse-costs.js?v=fa1fd132b912ad1d"></script><script src="annboard-study.js?v=1d1ce4628771eab3"></script><script src="event-round.js?v=64f5b1fdb509a6a2"></script><script src="emotion-cycle.js?v=a1f6e5eaf85a3396"></script>
 </body></html>
