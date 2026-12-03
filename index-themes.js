@@ -26,7 +26,7 @@ function sealClock(value) {
     const title = make('h3','原梯队的题材与板高龙头');
     root.replaceChildren(title);
     root.append(make('p','本页沿用指数策略原归档的连板梯队。情绪周期研究使用同花顺完整涨停池逐股重建连续板。','ix-note'));
-    const cycle = make('button','查看当日情绪周期与低位补涨候选 →','method-btn');
+    const cycle = make('button','查看当日节点龙与同题材补涨','method-btn');
     cycle.type='button';
     cycle.onclick=()=>dispatchEvent(new CustomEvent('cycle-open-date',{detail:{date}}));
     root.append(cycle);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"><link rel="stylesheet" href="heat-study.css"><link rel="stylesheet" href="diverse-study.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19194c"><title>澄明量化 · 策略研究台</title><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="risk-view.css"><link rel="stylesheet" href="intraday.css"><link rel="stylesheet" href="tape-study.css"><link rel="stylesheet" href="index-strategy.css"><link rel="stylesheet" href="index-themes.css"><link rel="stylesheet" href="theme-cycle.css"><link rel="stylesheet" href="heat-study.css"><link rel="stylesheet" href="diverse-study.css"><link rel="stylesheet" href="annboard-study.css"></head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 32 32"><path d="M3 23 13 6l5 8-6 10M14 24l9-15 7 12" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/></symbol>
@@ -19,13 +19,38 @@
 <p id="notice" role="status" hidden></p>
 <section id="indexStrategy" class="ix-workspace" hidden aria-label="主板指数策略与超短情绪">
   <div class="iex-switch" role="group" aria-label="指数研究视图">
-    <button type="button" data-ix-tab="diverse" aria-pressed="true">主板多策略</button>
+    <button type="button" data-ix-tab="annboard" aria-pressed="true">公告与盘面</button>
+    <button type="button" data-ix-tab="diverse" aria-pressed="false">主板多策略</button>
     <button type="button" data-ix-tab="heat" aria-pressed="false">封板、人气与 K 线</button>
-    <button type="button" data-ix-tab="cycle" aria-pressed="false">情绪周期与补涨龙</button>
+    <button type="button" data-ix-tab="cycle" aria-pressed="false">节点龙与题材补涨</button>
     <button type="button" data-ix-tab="results" aria-pressed="false">指数策略回测</button>
     <button type="button" data-ix-tab="signals" aria-pressed="false">指数策略每日入选</button>
     <button type="button" data-ix-tab="legacy" aria-pressed="false">盘面与题材</button>
   </div>
+  <section id="annboardView" hidden aria-labelledby="abTitle">
+    <section class="card cycle-section">
+      <div class="cycle-heading"><div><h2 id="abTitle">回购、业绩预增与当天盘面</h2><p id="abRange" class="ix-note"></p></div><button type="button" id="abJump" class="method-btn">每日模拟入选</button></div>
+      <p id="abLoad" class="ix-status" role="status">正在读取公告策略回测…</p><button id="abRetry" type="button" class="method-btn" hidden>重新读取报告</button>
+      <div id="abReport" hidden>
+        <div id="abHighlights"></div>
+        <p id="abDecision" class="cycle-finding"></p><p id="abThreshold" class="ix-note">筛选门槛为平仓至少 30 笔、出手胜率超过 60%、盈亏比至少 1.5、扣费后组合收益为正。</p>
+        <div id="abSummary"></div><p id="abCoverageTotals" class="ix-note"></p><p id="abIsolation" class="ix-note"></p>
+        <h3 id="abMetricsTitle">分段实测</h3>
+        <div class="cycle-filters"><label>公告覆盖口径<select id="abEvidence"><option value="all">全期可核实公告</option><option value="verified">仅目录完整的确认窗口</option></select></label><label>回测区间<select id="abPeriod"></select></label><label>策略<select id="abRule"></select></label><label>筛选条件<select id="abFilter"><option value="all">全部结果</option><option value="selected">验证段预选</option><option value="numeric">同时满足四项数值</option><option value="pass">预选且留出核验达标</option></select></label></div>
+        <p id="abEvidenceNote" class="ix-note" hidden></p><div id="abResults" aria-live="polite"></div>
+        <details class="ix-stages" id="abCoverage"><summary>公告目录与数据覆盖</summary><div id="abSources"></div></details>
+        <details class="ix-stages" id="abMethod"><summary>筛选规则、费用与命中口径</summary><div id="abRules"></div></details>
+        <div class="iex-downloads"><a href="api/index-strategy/annboard-trades.csv" download>下载逐笔模拟记录 CSV</a><a href="api/index-strategy/annboard-equity.csv" download>下载逐日净值 CSV</a></div>
+      </div>
+    </section>
+    <section id="abDaily" class="card cycle-section" aria-labelledby="abDayTitle">
+      <div class="cycle-heading"><div><h2 id="abDayTitle">公告选股日历</h2><p class="ix-note">按交易日收盘时已公开的公告和行情筛选。点股票查看信号日 K 线，进入复盘后可查看实际模拟买卖标记。</p></div></div>
+      <div class="ix-toolbar cycle-date"><label for="abDate">信号日期</label><input type="date" id="abDate"><div class="ix-date-controls"><button type="button" id="abPrev">上一交易日</button><button type="button" id="abNext">下一交易日</button><button type="button" id="abRecent">最近有信号日</button><button type="button" id="abLast">最新收盘</button></div></div>
+      <div class="cycle-filters"><label>股票池<select id="abPool"><option value="main">主研究账户</option><option value="isolated">隔离股票账户</option></select></label><label>入选策略<select id="abPickRule"></select></label></div>
+      <p id="abDayStatus" class="ix-status" role="status"></p><button type="button" id="abDayRetry" class="method-btn" hidden>重新读取当日公告</button>
+      <div id="abTape"></div><p id="abCount" aria-live="polite"></p><div id="abPicks"></div><div id="abDiagnostics"></div>
+    </section>
+  </section>
   <section id="diverseView" hidden aria-labelledby="dvTitle">
     <section class="card cycle-section"><div class="cycle-heading"><div><h2 id="dvTitle">主板多策略 · 留出检验</h2><p id="dvRange" class="ix-note"></p></div><button type="button" id="dvToDaily" class="method-btn">看当日入选 ↓</button></div>
       <p id="dvStatus" class="ix-status" role="status">正在读取策略报告…</p><button id="dvRetry" type="button" class="method-btn" hidden>重新读取</button>
@@ -73,23 +98,31 @@
     </section>
     <section class="card cycle-section"><details id="heatPopularity"><summary>同花顺人气榜 · 最近采集</summary><div id="heatRanking"></div></details></section>
   </section>
-  <section id="cycleView" hidden aria-label="情绪周期与补涨龙研究">
+  <section id="cycleView" hidden aria-label="节点龙与同题材补涨研究">
+    <section class="card cycle-section" id="nodeDragon" aria-labelledby="ndTitle">
+      <div class="cycle-heading"><div><h2 id="ndTitle">高位断板后的低位节点龙</h2><p class="ix-note">先识别高位断板节点，再看当天低位首板、二板的涨停与放量表现。候选可以来自原题材，也可以来自新出现的方向。</p></div></div>
+      <p id="ndVerdict" class="cycle-finding" role="status"></p>
+      <div class="ix-toolbar cycle-date"><label for="ndDate">节点回看日</label><input type="date" id="ndDate"><div class="ix-date-controls"><button type="button" id="ndPrev">上一交易日</button><button type="button" id="ndNext">下一交易日</button><button type="button" id="ndRecent">最近有低位候选日</button><button type="button" id="ndFollow">跟随题材研究日期</button></div></div>
+      <p id="ndStatus" class="ix-status" role="status">正在读取节点记录…</p><button id="ndRetry" type="button" class="method-btn" hidden>重新读取节点记录</button>
+      <div id="ndDaily"></div>
+      <details id="ndStudy" class="ix-stages"><summary>节点龙独立规则与分段实测</summary><p id="ndRule"></p><div id="ndPeriods"></div><p class="ix-note" id="ndMethod"></p><div class="iex-downloads"><a href="api/index-strategy/node-dragon-trades.csv" download>下载节点龙逐笔模拟记录</a><a href="api/index-strategy/node-dragon-equity.csv" download>下载节点龙逐日净值</a></div></details>
+    </section>
     <p id="cycleLoading" class="ix-status" role="status">正在读取情绪周期研究…</p><button type="button" id="cycleRetry" class="method-btn" hidden>重新读取研究报告</button>
     <div id="cycleContent" hidden>
       <section class="card cycle-section" aria-labelledby="cycleHeadline">
-        <div class="cycle-heading"><div><h2 id="cycleHeadline">情绪周期与补涨龙</h2><p class="ix-note">跟踪昨日高标断板后，同题材低位股能否接力。</p></div><button id="cycleJump" class="method-btn" type="button">查看三段回测 ↓</button></div>
+        <div class="cycle-heading"><div><h2 id="cycleHeadline">同题材补涨 · 情绪周期</h2><p class="ix-note">跟踪昨日高标断板后，同题材低位股能否接力。</p></div><button id="cycleJump" class="method-btn" type="button">查看三段回测 ↓</button></div>
         <div id="cycleFinding" class="cycle-finding"></div>
         <div class="ix-toolbar cycle-date"><label for="cycleDate">收盘日期</label><input type="date" id="cycleDate"><div class="ix-date-controls"><button id="cyclePrev" type="button">上一交易日</button><button id="cycleNext" type="button">下一交易日</button><button id="cycleLatest" type="button">最新收盘</button></div></div>
         <div id="cycleDayStatus" class="ix-status" role="status"></div><button id="cycleDayRetry" class="method-btn" type="button" hidden>重新读取该日</button>
         <div id="cycleDay" hidden>
           <div id="cycleMarket" class="cycle-market"></div>
           <h3>昨日高标与释放题材</h3><div id="cycleBreaks"></div>
-          <div class="cycle-candidates-head"><h3>当日补涨候选</h3><label>入选策略<select id="cycleDailyStrategy"></select></label><button id="cycleLastSignal" type="button" class="method-btn" hidden>最近有候选日</button></div>
+          <div class="cycle-candidates-head"><h3>当日同题材补涨候选</h3><label>入选策略<select id="cycleDailyStrategy"></select></label><button id="cycleLastSignal" type="button" class="method-btn" hidden>最近有候选日</button></div>
           <p id="cycleCount" class="ix-note" role="status"></p><div id="cycleCandidates"></div>
           <button type="button" id="cycleToLadder" class="method-btn">查看同日连板梯队与板高龙头 →</button>
         </div>
       </section>
-      <section id="cycleResults" class="card cycle-section" aria-labelledby="cycleResultsTitle"><div class="cycle-heading"><h2 id="cycleResultsTitle">补涨策略 · 分段实测</h2><button type="button" class="method-btn" id="cycleJumpDay">回到当日候选 ↑</button></div>
+      <section id="cycleResults" class="card cycle-section" aria-labelledby="cycleResultsTitle"><div class="cycle-heading"><h2 id="cycleResultsTitle">同题材补涨策略 · 原三段实测</h2><button type="button" class="method-btn" id="cycleJumpDay">回到当日候选 ↑</button></div>
         <p id="cycleValidation" class="ix-note"></p><div class="cycle-filters"><label>检验区间<select id="cyclePeriod"></select></label><label>对比策略<select id="cycleStrategy"></select></label></div>
         <div id="cycleRows"></div><details class="ix-method ix-stages"><summary>策略规则、费用与行情来源</summary><div id="cycleMethod"></div></details>
         <div class="iex-downloads"><a href="api/index-strategy/theme-cycle-trades.csv" download="情绪周期补涨模拟交易.csv">下载模拟交易 CSV</a><a href="api/index-strategy/theme-cycle-equity.csv" download="情绪周期补涨每日净值.csv">下载每日净值 CSV</a></div>
@@ -237,5 +270,5 @@
 <footer><span>澄明量化 · 公网已发布快照</span><span id="lanAccess" hidden>同一局域网访问 <a id="lanAccessUrl"></a></span><span>历史回测仅用于研究，模拟组合无下单功能。</span></footer>
 </main>
 <dialog id="dialog"><div class="card-head"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
-<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="heat-study.js"></script><script src="diverse-equity.js"></script><script src="diverse-study.js"></script><script src="diverse-costs.js"></script>
+<script src="pages-runtime.js"></script><script src="trade-candles.js"></script><script src="engine.js"></script><script src="validation.js"></script><script src="daily.js"></script><script src="research.js"></script><script src="compare.js"></script><script src="paper-view.js"></script><script src="all-daily.js"></script><script src="intraday.js"></script><script src="window-view.js"></script><script src="tape-study-view.js"></script><script src="index-strategy.js"></script><script src="index-experiments.js"></script><script src="index-themes.js"></script><script src="theme-cycle.js"></script><script src="node-dragon.js"></script><script src="heat-study.js"></script><script src="diverse-equity.js"></script><script src="diverse-study.js"></script><script src="diverse-costs.js"></script><script src="annboard-study.js"></script>
 </body></html>

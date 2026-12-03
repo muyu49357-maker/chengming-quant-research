@@ -8,7 +8,7 @@
     ? (signed && x > 0 ? '+' : '') + fmt(x, 2) + '%' : '—';
   const ratio = x => Number.isFinite(x) ? fmt(x, 2) + ' 倍' : '—';
   const safe = escapeHtml;
-  const phases = new Set(['diverse', 'heat', 'cycle', 'results', 'signals', 'legacy']);
+  const phases = new Set(['annboard', 'diverse', 'heat', 'cycle', 'results', 'signals', 'legacy']);
   let data, reportTask, tab, signal, dateValue, ticket = 0, legacyCalendar, focusThemes = false;
 
   function selectOptions(node, pairs) {
@@ -20,11 +20,16 @@
     return r.json();
   }
   function showNav(key, write) {
-    if (!phases.has(key)) key = 'diverse';
+    if (!phases.has(key)) key = 'annboard';
     tab = key;
     ticket++;
     for (const b of root.querySelectorAll('[data-ix-tab]')) {
       b.setAttribute('aria-pressed', String(b.dataset.ixTab === tab));
+      if (b.dataset.ixTab === tab && b.parentElement.scrollWidth > b.parentElement.clientWidth) {
+        const track = b.parentElement, edges = track.getBoundingClientRect(), button = b.getBoundingClientRect();
+        if (button.left < edges.left) track.scrollLeft += button.left - edges.left - 4;
+        if (button.right > edges.right) track.scrollLeft += button.right - edges.right + 4;
+      }
     }
     el('iexResults').hidden = tab !== 'results' || !data;
     el('iexForward').hidden = tab !== 'results' || !data;
@@ -33,7 +38,8 @@
     el('cycleView').hidden = tab !== 'cycle';
     el('heatView').hidden = tab !== 'heat';
     el('diverseView').hidden = tab !== 'diverse';
-    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || tab === 'diverse' || Boolean(data);
+    el('annboardView').hidden = tab !== 'annboard';
+    el('iexLoading').hidden = tab === 'legacy' || tab === 'cycle' || tab === 'heat' || tab === 'diverse' || tab === 'annboard' || Boolean(data);
     el('iexRetry').hidden = true;
     if (write) {
       const u = new URL(location.href);
@@ -42,7 +48,7 @@
       history.replaceState(history.state, '', u);
     }
     if (tab !== 'legacy') focusThemes = false;
-    if (tab === 'heat' || tab === 'cycle' || tab === 'diverse') {
+    if (tab === 'heat' || tab === 'cycle' || tab === 'diverse' || tab === 'annboard') {
       el('asofLabel').textContent = '收盘日期';
       el('asof').textContent = '读取中';
       dispatchEvent(new Event(tab+'-enter'));
@@ -60,7 +66,7 @@
     if (root.hidden) { ticket++; return; }
     const q = new URL(location.href).searchParams;
     focusThemes = q.get('panel') === 'themes';
-    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : q.has('cycleDate') ? 'cycle' : ['heatBatch','heatDate','heatRule','heatStock'].some(k=>q.has(k)) ? 'heat' : 'diverse'), false);
+    showNav(focusThemes ? 'legacy' : q.get('researchTab') || (q.has('signalDate') ? 'signals' : q.has('date') ? 'legacy' : (q.has('cycleDate') || q.has('nodeDragonDate')) ? 'cycle' : ['heatBatch','heatDate','heatRule','heatStock'].some(k=>q.has(k)) ? 'heat' : ['diverseDate','diversePeriod','diverseRule'].some(k=>q.has(k)) ? 'diverse' : 'annboard'), false);
   }
   function passCount(strategy) {
     return data.periods.filter(p => p.stats[strategy.id]?.pass === true).length;

@@ -57,3 +57,14 @@
   #cycleDate,.cycle-section select { font-size:1rem; min-width:0; }
   body:has(#cycleView:not([hidden])) .snapshot strong { white-space:nowrap; }
 }
+#nodeDragon .cycle-date{margin-top:.9rem}
+#ndDaily h3{font-size:1rem;margin:.8rem 0 .25rem}
+#ndDaily .nd-leaders{padding-left:1.3rem}
+#ndDaily .nd-leaders li{margin:.2rem 0}
+#ndDaily .nd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.65rem}
+#ndDaily article{border:1px solid #e4deed;border-radius:.6rem;padding:.75rem .9rem;background:#faf9fc}
+#ndDaily article p{margin:.35rem 0;overflow-wrap:anywhere}
+#ndDaily article h4{margin:0}
+#ndDaily .nd-stock{border:none;border-bottom:1px solid #ab9bc9;background:transparent;color:#483880;padding:0;font-weight:700;font-size:1rem}
+#ndStudy{padding-block:.7rem}
+#ndPeriods .cycle-period{margin:0}

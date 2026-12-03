@@ -163,8 +163,10 @@
       const u=new URL(location.href);
       u.searchParams.set('researchTab','cycle');
       if (selected) u.searchParams.set('cycleDate',selected);else u.searchParams.delete('cycleDate');
+      u.searchParams.delete('nodeDragonDate');
       history.replaceState(history.state,'',u);
     }
+    dispatchEvent(new CustomEvent('cycle-date-picked',{detail:{date:selected,follow:updateUrl}}));
     if (!report.dates.includes(selected)) { el('cycleDayStatus').textContent='该日期没有已公布的周期研究档案，可选择相邻交易日。'; return; }
     el('cycleDayStatus').textContent='读取 '+selected+' 收盘行情…';
     try {

@@ -69,7 +69,7 @@
     el('hcTitle').textContent=selected.name+' · 日 K 线';
     el('hcReview').hidden=!(natural(reviewEnd()) && reviewEnd()>asOf);
     el('hcReview').textContent=review?'回到信号日':'复盘至'+(trade.cancelled?'撤单日 ':/退市/.test(trade.reason||'')?'退市结算 ':trade.exitDate?'平仓 ':'建仓 ')+(reviewEnd()||'');
-    el('hcRange').textContent=(review?(trade.cancelled?'未成交委托复盘':trade.exitDate?'平仓复盘':'建仓复盘'):'截至所选日期')+'　'+end;
+    el('hcRange').textContent=(selected.breakObservation?'原高标断板观察 · 截至断板日':review?(trade.cancelled?'未成交委托复盘':trade.exitDate?'平仓复盘':'建仓复盘'):'截至所选日期')+'　'+end;
     el('hcQuote').textContent='正在读取日线…';el('hcSource').textContent='';el('hcMarkers').textContent='';el('hcRetry').hidden=true;
     draw();
     try{
@@ -80,6 +80,7 @@
     }catch{if(seq===ticket){el('hcQuote').textContent='当前行情源读取失败，可重试或切换标的。';el('hcRetry').hidden=false;}}
   }
   function marks(){
+    if(natural(selected.breakObservation))return [[selected.breakObservation,'原高标断板观察','#586174']];
     if(!selected.signal)return [];
     const t=selected.trade||{};
     return [[selected.signal,'信号',palette.signal],[t.entryDate,'买入',palette.entry],[t.cancelled?t.orderDate:null,'撤单','#586174'],[t.exitDate,/退市/.test(t.reason||'')?'退市结算':'平仓',palette.exit]].filter(m=>natural(m[0])&&m[0]<=lastDay());
@@ -160,6 +161,13 @@
     button:trigger, markup:(...args)=>trigger(...args).outerHTML,
     set(day,stocks,chosen){home=[day,stocks,chosen];if(!modal.open)show(...home);},
     select(id){if(symbols.has(id)){selected=symbols.get(id);review=false;updateSelect();loadBars();pane.scrollIntoView({block:'center'});}},
+    openCandidate(day,c,rule){
+      const t=c.trade||{},entered=natural(t.entryDate)&&(t.entryShares==null||Number(t.entryShares)>0)&&!['unfilled','pending','unverified'].includes(t.status);
+      const trade={entryDate:entered?t.entryDate:null,exitDate:entered&&['closed','closedUnverified'].includes(t.status)&&natural(t.exitDate)?t.exitDate:null,
+        netPct:t.status==='closed'&&Number.isFinite(t.netPct)?t.netPct:null,reason:t.reason,quoteGap:t.status==='closedUnverified',
+        open:t.entryOpenRaw,limit:t.entryLimitRaw,cancelled:t.status==='unfilled'&&natural(t.orderDate),orderDate:t.orderDate};
+      this.open(day,{code:c.code,name:c.name||c.code,strategy:c.strategy,rule,signal:day,trade});
+    },
     open(day,stock){if(!natural(day))return;modal.append(pane);if(!modal.open)modal.showModal();show(day,[stock],key(stock));}
   };
 })();
